@@ -10,7 +10,7 @@ on:
 
 jobs:
   test:
-    runs-on: ${{ github.event.pull_request.head.repo.fork && 'ubuntu-latest' || fromJSON('["self-hosted","itp-light"]') }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Validate README
