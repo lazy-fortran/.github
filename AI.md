@@ -27,7 +27,10 @@ Finding passages for a question (retrieval-augmented generation, RAG) has a [des
 - **One question combines** columns, relations, words and meaning.
 - **It is measured.** Each project has a list of real questions with known passages. A method stays only if it improves the share found or needs fewer words.
 
-Words, names and relations come first. Vectors follow if they improve the measured result.
+Words, names and relations come first. Vectors follow if they improve the measured result. A [study of code search](https://arxiv.org/abs/2611.20455) supports this order: much of the lead
+of vectors comes from weak word search in the comparison. If a model first adds likely names from the code to the question, word search is as good in all Python tests. The best result
+there combines both, so vectors are measured against a word search over whole files with such names, and are added to it rather than replacing it. With the same model, an agent found the right files about equally
+often with plain `grep`, a word index or vectors. Search saves words and time, but it does not replace a better model.
 
 ## Network
 
