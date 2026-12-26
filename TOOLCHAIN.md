@@ -21,6 +21,19 @@ borders between the projects and the common order of work. Each repository plans
 
 [fluff](https://github.com/lazy-fortran/fluff) ends when fortcheck and fortfmt replace it.
 
+C enters in ffc, beside FortFront. fo, fortcheck, fortfmt and fortad need Fortran only, so FortFront stays free of C.
+
+```
+Fortran → FortFront (tokens, tree, names, types) → src/fortran ─┐
+                                                                ├→ IR → src/back → machine code, WebAssembly, LLVM IR
+C       → src/c     (tokens, tree, names, types) ───────────────┘
+          grammars of both from standard with fortgram
+```
+
+| Shared by Fortran and C | Separate |
+|---|---|
+| generator of parsers (fortgram), intermediate representation, optimisation, machine code, object files, debug information, exact arithmetic, preprocessor with one token set per language | grammar, tree, types, checks of the language |
+
 | Question | Place |
 |---|---|
 | Does the standard define it? | FortFront |
