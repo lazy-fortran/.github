@@ -17,7 +17,10 @@ borders between the projects and the common order of work. Each repository plans
 | [fortrt](https://github.com/lazy-fortran/fortrt) | runtime library, also for other compilers, and C library for the C mode | |
 | [fortstd](https://github.com/lazy-fortran/fortstd) | standard library for programs | fortrt |
 | [fortplate](https://github.com/lazy-fortran/fortplate) | expands Fortran 2028 templates until compilers have them | |
-| [fo](https://github.com/lazy-fortran/fo) | the command: build, test, check, format, profile, documentation, dependencies, editors, agents | FortFront, fortcheck, fortfmt, fortfuzz. Starts compilers as programs |
+| [fo](https://github.com/lazy-fortran/fo) | the command: build, test, check, format, profile, documentation, dependencies, editors, agents | fx, FortFront, fortcheck, fortfmt, fortfuzz. Starts compilers as programs |
+| [fx](https://github.com/lazy-fortran/fx) | cache by content, build graph, servers for editors and agents | fortstd |
+| [dat](https://github.com/lazy-fortran/dat) | origin, storage and repetition of data and results | fx, fortstd |
+| [fortcov](https://github.com/lazy-fortran/fortcov) | reports of code coverage | |
 
 [fluff](https://github.com/lazy-fortran/fluff) ends when fortcheck and fortfmt replace it.
 
@@ -96,6 +99,12 @@ At most one large step is open at a time.
 4. fortfmt. fo and fortad change to the new FortFront, fluff is archived.
 5. ffc: system calling convention, object files, debug information, then Fortran beyond Core. C parser generated from the standard.
 6. fo made smaller: one build graph, continuous testing on the ordinary cache. fortfuzz replaces the random tests in Python.
+
+Beside these steps, because it touches none of the parts above: terminal, network and processes in the
+[system interface](https://github.com/lazy-fortran/fortstd/blob/main/SYSTEM.md) of fortstd, with fortui and fortweb as first users.
+
+Documentation: fo writes it. [fdoc](https://github.com/lazy-fortran/fdoc) reads projects of FORD and shares no code with fo yet. One of the two keeps the
+work after step 4, when both can use the new FortFront.
 
 ## Gaps compared with other languages
 
