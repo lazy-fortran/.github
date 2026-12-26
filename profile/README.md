@@ -86,13 +86,13 @@ The *lazy fortran* toolchain is being aligned with [LFortran](https://lfortran.o
 
 ---
 
-#### fortfc *(retired)*
+#### [ffc](https://github.com/lazy-fortran/ffc) *(in development)*
 
-**Status:** Retired in favor of [LFortran](https://lfortran.org/) compiler. LFortran already provides a complete compilation pipeline from Fortran source to LLVM IR with excellent architecture.
+**Purpose:** Fortran compiler written in Fortran.
 
-**Purpose:** Full compilation backend.
-
-**Inspired by:** flang, lfortran
+- Translates part of Fortran today
+- Rewrite with own machine code and LLVM IR output planned
+- Last step of the compiler chain of FortOS
 
 ---
 
@@ -247,7 +247,7 @@ The *lazy fortran* toolchain is being aligned with [LFortran](https://lfortran.o
 
 #### Cthulhu Path of Madness
 
-#### Logos *(in development)*
+#### FortOS *(in development)*
 
 **Purpose:** A Fortran operating system bootstrapped from machine code.
 
