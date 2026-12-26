@@ -11,6 +11,24 @@ The *lazy fortran* toolchain is being aligned with [LFortran](https://lfortran.o
 
 ---
 
+#### [fo](https://github.com/lazy-fortran/fo)
+
+**Purpose:** Build and test Fortran projects.
+
+- Parallel builds cached by content, for `fpm.toml` and CMake projects
+- Tests selected by changed modules, continuous testing
+- Formatting, lint, editor and AI agent interfaces
+
+---
+
+#### [dat](https://github.com/lazy-fortran/dat)
+
+**Status:** Copies and records runs today. Repetition and access rules are planned.
+
+**Purpose:** Record where a computed result came from, repeat it, and control who and what may read it.
+
+---
+
 #### fortrun *(on hold)*
 
 **Status:** On hold pending alignment with LFortran tooling.
@@ -229,17 +247,13 @@ The *lazy fortran* toolchain is being aligned with [LFortran](https://lfortran.o
 
 #### Cthulhu Path of Madness
 
-#### fortos *(planned)*
+#### Logos *(in development)*
 
-**Status:** Planned for future development (experimental).
+**Purpose:** A Fortran operating system bootstrapped from machine code.
 
-**Purpose:** Bootstrap Fortran and an operating system from machine language.
-
-**Features:**
-
-- RISC-V architecture support with QEMU integration
-- Kernel development framework in Fortran
-- Hardware abstraction layer and device drivers
+- Chain of small compilers that needs no existing compiler
+- Small kernel in which a program has only the access it was given
+- x86-64, AArch64 and RISC-V in QEMU
 
 **Inspired by:** stage0 (bootstrap compiler from binary and hex code on bare metal)
 
