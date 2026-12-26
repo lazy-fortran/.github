@@ -77,7 +77,7 @@ A check runs without being asked only if false alarms are practically excluded.
 
 At most one large step is open at a time.
 
-1. ffc and FortOS: GCC and Linux from machine code, inside FortOS, the operating system of this organisation (not public yet).
+1. ffc and FortOS: [GCC and Linux](https://github.com/lazy-fortran/fortos/blob/main/design/C.md) from machine code, inside FortOS.
 2. The interfaces above written down in their repositories.
 3. fortcheck on the new FortFront with the findings of the old analysis.
 4. fortfmt. fo and fortad change to the new FortFront, fluff is archived.
