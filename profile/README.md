@@ -26,5 +26,5 @@ The [design of the toolchain](https://github.com/lazy-fortran/.github/blob/main/
 
 ## Systems
 
-FortOS, not public yet, is an operating system in Fortran, bootstrapped from machine code. [FortHDL](https://github.com/lazy-fortran/forthdl) describes
+[FortOS](https://github.com/lazy-fortran/fortos) is an operating system in Fortran, bootstrapped from machine code. [FortHDL](https://github.com/lazy-fortran/forthdl) describes
 hardware in Fortran, and [fortcpu](https://github.com/lazy-fortran/fortcpu) is a processor written with it.
