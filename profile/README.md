@@ -23,7 +23,7 @@ The *lazy fortran* toolchain is being aligned with [LFortran](https://lfortran.o
 
 #### [dat](https://github.com/lazy-fortran/dat)
 
-**Status:** Copies and records runs today. Repetition and access rules are planned.
+**Status:** Stores and restores complete runs. Recorded execution, repetition and access rules are planned.
 
 **Purpose:** Record where a computed result came from, repeat it, and control who and what may read it.
 
