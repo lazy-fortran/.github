@@ -21,6 +21,11 @@ borders between the projects and the common order of work. Each repository plans
 | [fx](https://github.com/lazy-fortran/fx) | cache by content, build graph, servers for editors and agents | fortstd |
 | [dat](https://github.com/lazy-fortran/dat) | origin, storage and repetition of data and results | fx, fortstd |
 | [fortcov](https://github.com/lazy-fortran/fortcov) | reports of code coverage | |
+| [fortcache](https://github.com/lazy-fortran/fortcache) | cache of compiler results: key and stored files of one call of a compiler | fx |
+| [fpm-cache](https://github.com/lazy-fortran/fpm-cache) | the same cache as a compiler wrapper for fpm and CMake | fortcache |
+| `fortstore`, planned | values, sorted maps of values and names, on one or several machines. fx and dat keep their data in it | fortstd |
+
+`fortdb`, columns, indices and SQL above fortstore, begins only when fo or dat needs it. What all this does for agents is in [AI.md](AI.md).
 
 [fluff](https://github.com/lazy-fortran/fluff) ends when fortcheck and fortfmt replace it.
 
@@ -77,6 +82,15 @@ These are hard to change later, so each has one owner and one description.
 **fo and compilers.** fo starts ffc like gfortran and Flang. It gives source, options and folders for modules and cache. It receives object file, module interface, list of
 files read and messages. fo decides which files are translated, ffc which procedures in a file.
 
+**One cache for all builds.** fo, fpm and CMake use fortcache, so a file that one of them compiled is there for the others and in every folder.
+
+- The key has the source and all files it reads by content, the compiler, its options and the module files used. Folders do not enter it.
+- `__FILE__` and debug information contain folders. They are mapped to names relative to the project. Where the compiler cannot do this, the folder is part of the key.
+- A result gets its name by a rename after it was written completely, and every reader checks the hash.
+
+**fo and fpm.** Every project also builds with fpm alone. What fo does better goes to fpm in small pieces: first the open corrections, then selection of affected tests and reuse of
+their results.
+
 **fo and checks.** fortcheck and fortfmt are linked into fo, so there is one program to install.
 
 | Command | Checks |
@@ -91,20 +105,20 @@ A check runs without being asked only if false alarms are practically excluded.
 
 ## Order
 
-At most one large step is open at a time.
+At most one large step is open at a time. [GCC and Linux](https://github.com/lazy-fortran/fortos/blob/main/design/C.md) from machine code is worked on inside FortOS beside them.
 
-1. ffc and FortOS: [GCC and Linux](https://github.com/lazy-fortran/fortos/blob/main/design/C.md) from machine code, inside FortOS.
-2. The interfaces above written down in their repositories.
-3. fortcheck on the new FortFront with the findings of the old analysis.
-4. fortfmt. fo and fortad change to the new FortFront, fluff is archived.
-5. ffc: system calling convention, object files, debug information, then Fortran beyond Core. C parser generated from the standard.
-6. fo made smaller: one build graph, continuous testing on the ordinary cache. fortfuzz replaces the random tests in Python.
+1. Sound base: all repositories green with one [shared CI workflow](https://github.com/lazy-fortran/fo/blob/main/.github/workflows/check.yml) that runs the last tested fo.
+2. `fo update --pins` raises the pins of all repositories in the order of their dependencies, `fo test --users` tests the users of a library before it lands. All repositories on one version of each library.
+3. fortcache for fo, fpm and CMake.
+4. Terminal, network and processes in the [system interface](https://github.com/lazy-fortran/fortstd/blob/main/SYSTEM.md) of fortstd, with fortui and fortweb as first users.
+5. FortFront beyond Core with comments, contracts and the interfaces above. fo and fortad change to it.
+6. fortcheck with the findings of the old analysis, and fortfmt. fluff is archived. fo made smaller: one build graph, continuous testing on the ordinary cache.
+7. ffc: system calling convention, object files, debug information, Fortran beyond Core, OpenMP. C parser generated from the standard.
 
-Beside these steps, because it touches none of the parts above: terminal, network and processes in the
-[system interface](https://github.com/lazy-fortran/fortstd/blob/main/SYSTEM.md) of fortstd, with fortui and fortweb as first users.
+Beside these steps, in small parts: fortfuzz with random input for the readers of fortstd, and `fortstore`, which begins with its disk format in writing.
 
 Documentation: fo writes it. [fdoc](https://github.com/lazy-fortran/fdoc) reads projects of FORD and shares no code with fo yet. One of the two keeps the
-work after step 4, when both can use the new FortFront.
+work after step 6, when both can use the new FortFront.
 
 ## Gaps compared with other languages
 
@@ -115,7 +129,6 @@ work after step 4, when both can use the new FortFront.
 | all cases handled, no error ignored | Rust, Kotlin | fortcheck | high |
 | profiler as one command | Go | fo | high |
 | translation for another system with one option | Go, Zig | ffc, fo | high |
-| pins of all repositories updated in order, tests of the users first | Go | fo | high |
 | generic procedures | C++, Rust | ffc, fortplate until then | medium |
 | rename, completion, definition | C# | fo on FortFront | medium |
 | tests of conformity for each edition | Ada | standard | medium |
