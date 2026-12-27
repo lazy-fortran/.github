@@ -116,7 +116,18 @@ Seconds from an edit to the test result, median of three, in a project of 200 un
 | new procedure in that unit | 0.28 | 0.35 | 0.34 | 0.28 |
 | back to the first state | 0.18 | 0.12 | 0.31 | 0.26 |
 
-fo and fpm use gfortran with their own default options, and fpm runs all tests after every edit. An edit should give its result within 0.1 s. Of fo's 0.23 s after an edit of one unit, compiler, archive and linker take about 0.10 s and fo itself the rest.
+fo and fpm use gfortran with their own default options. fpm runs all tests after every edit and builds only the units that a test uses. An edit should give its result within 0.1 s.
+
+The same with 1,500 units and 100 tests. fo has been measured for two rows so far:
+
+| | fo | Go | Rust | fpm |
+|---|---|---|---|---|
+| first build and all tests | | 8.98 | 9.98 | 1.83 |
+| nothing changed | 0.12 | 0.56 | 0.02 | 0.13 |
+| body of a tested unit | 0.66 | 0.69 | 1.69 | 0.77 |
+| body of the unit all others use | | 1.51 | 1.66 | 0.74 |
+| new procedure in that unit | | 1.52 | 1.88 | 0.77 |
+| back to the first state | | 0.60 | 1.86 | 0.79 |
 
 ## Order
 
@@ -128,7 +139,7 @@ At most one large step is open at a time. [GCC and Linux](https://github.com/laz
 4. Terminal, network and processes in the [system interface](https://github.com/lazy-fortran/fortstd/blob/main/SYSTEM.md) of fortstd, with fortui and fortweb as first users.
 5. FortFront beyond Core with comments, contracts and the interfaces above. fo and fortad change to it.
 6. fortcheck with the findings of the old analysis, and fortfmt. fluff is archived. fo made smaller: one build graph, continuous testing on the ordinary cache.
-7. ffc: system calling convention, object files, debug information, Fortran beyond Core, OpenMP. C parser generated from the standard.
+7. ffc: system calling convention, object files, debug information, Fortran beyond Core, OpenMP with a library of its own in fortrt for programs without LLVM. C parser generated from the standard.
 
 Beside these steps, in small parts: fortfuzz with random input for the readers of fortstd, and fortstore, whose [disk format](https://github.com/lazy-fortran/fortstore/blob/main/FORMAT.md) is written. The library follows.
 
