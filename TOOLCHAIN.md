@@ -18,12 +18,12 @@ borders between the projects and the common order of work. Each repository plans
 | [fortstd](https://github.com/lazy-fortran/fortstd) | standard library for programs | fortrt |
 | [fortplate](https://github.com/lazy-fortran/fortplate) | expands Fortran 2028 templates until compilers have them | |
 | [fo](https://github.com/lazy-fortran/fo) | the command: build, test, check, format, profile, documentation, dependencies, editors, agents | fx, FortFront, fortcheck, fortfmt, fortfuzz. Starts compilers as programs |
-| [fx](https://github.com/lazy-fortran/fx) | cache by content, build graph, servers for editors and agents | fortstd |
+| [fx](https://github.com/lazy-fortran/fx) | cache by content, build graph, scheduler and workers for tasks, servers for editors and agents | fortstd, fortweb |
 | [dat](https://github.com/lazy-fortran/dat) | origin, storage and repetition of data and results | fx, fortstd |
 | [fortcov](https://github.com/lazy-fortran/fortcov) | reports of code coverage | |
 | [fortcache](https://github.com/lazy-fortran/fortcache) | cache of compiler results: key and stored files of one call of a compiler | fx |
 | [fpm-cache](https://github.com/lazy-fortran/fpm-cache) | the same cache as a compiler wrapper for fpm and CMake | fortcache |
-| `fortstore`, planned | values, sorted maps of values and names, on one or several machines. fx and dat keep their data in it | fortstd |
+| [fortstore](https://github.com/lazy-fortran/fortstore), begun | values, sorted maps of values and names, on one or several machines. fx and dat keep their data in it | fortstd |
 
 `fortdb`, columns, indices and SQL above fortstore, begins only when fo or dat needs it. What all this does for agents is in [AI.md](AI.md).
 
@@ -115,7 +115,7 @@ At most one large step is open at a time. [GCC and Linux](https://github.com/laz
 6. fortcheck with the findings of the old analysis, and fortfmt. fluff is archived. fo made smaller: one build graph, continuous testing on the ordinary cache.
 7. ffc: system calling convention, object files, debug information, Fortran beyond Core, OpenMP. C parser generated from the standard.
 
-Beside these steps, in small parts: fortfuzz with random input for the readers of fortstd, and `fortstore`, which begins with its disk format in writing.
+Beside these steps, in small parts: fortfuzz with random input for the readers of fortstd, and fortstore, whose [disk format](https://github.com/lazy-fortran/fortstore/blob/main/FORMAT.md) is written. The library follows.
 
 Documentation: fo writes it. [fdoc](https://github.com/lazy-fortran/fdoc) reads projects of FORD and shares no code with fo yet. One of the two keeps the
 work after step 6, when both can use the new FortFront.
