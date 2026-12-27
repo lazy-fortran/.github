@@ -103,6 +103,21 @@ their results.
 
 A check runs without being asked only if false alarms are practically excluded.
 
+## Speed of the test loop
+
+Seconds from an edit to the test result, median of three, in a project of 200 units and 20 tests that [a script](https://github.com/lazy-fortran/fo/blob/main/bench/loop.py) writes in each language. Ryzen with 32 threads, December 2026.
+
+| | fo | Go | Rust | fpm |
+|---|---|---|---|---|
+| first build and all tests | 0.69 | 3.91 | 1.47 | 0.67 |
+| nothing changed | 0.03 | 0.13 | 0.02 | 0.02 |
+| body of a tested unit | 0.26 | 0.23 | 0.30 | 0.21 |
+| body of the unit all others use | 0.28 | 0.33 | 0.30 | 0.21 |
+| new procedure in that unit | 0.28 | 0.35 | 0.34 | 0.28 |
+| back to the first state | 0.18 | 0.12 | 0.31 | 0.26 |
+
+fo and fpm use gfortran with their own default options, and fpm runs all tests after every edit. An edit should give its result within 0.1 s. Of fo's 0.23 s after an edit of one unit, compiler, archive and linker take about 0.10 s and fo itself the rest.
+
 ## Order
 
 At most one large step is open at a time. [GCC and Linux](https://github.com/lazy-fortran/fortos/blob/main/design/C.md) from machine code is worked on inside FortOS beside them.
