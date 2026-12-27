@@ -27,8 +27,6 @@ borders between the projects and the common order of work. Each repository plans
 
 `fortdb`, columns, indices and SQL above fortstore, begins only when fo or dat needs it. What all this does for agents is in [AI.md](AI.md).
 
-[fluff](https://github.com/lazy-fortran/fluff) ends when fortcheck and fortfmt replace it.
-
 C enters in ffc, beside FortFront. fo, fortcheck, fortfmt and fortad need Fortran only, so FortFront stays free of C.
 
 ```
@@ -74,7 +72,7 @@ These are hard to change later, so each has one owner and one description.
 | Interface | Owner | Content |
 |---|---|---|
 | tree | FortFront | integers in arrays, nodes named by number, functions for access. Later parsers fill the same tree |
-| module interface | FortFront | public names, types, contracts and effects of procedures as text, with a hash. If it is unchanged, users of the module are not translated again |
+| module interface | FortFront | the module as Fortran text without what its users cannot see: public names, types, contracts, later the effects of procedures. If it is unchanged, users of the module are not translated again |
 | messages | FortFront | one record: place, rule, cause, possible repair. The same for ffc, fortcheck and fo |
 | proven places | fortcheck | file with the hash of the source and of the module interfaces used. ffc leaves out the run-time checks of these places, and ignores the file if a hash differs |
 | intermediate representation | ffc | the same for Fortran and C, independent of the processor |
@@ -131,6 +129,9 @@ The same with 1,500 units and 100 tests. fo has been measured for two rows so fa
 
 ## Order
 
+Done: steps 1, 2 and 4. In step 3 fo uses the cache, fpm waits for its maintainers and CMake is open. In step 5 only fortad has not changed yet. In step 6 fortcheck and
+fortfmt are part of fo, and the old analysis and fluff are gone. Of step 7, ffc translates C and Fortran to WebAssembly.
+
 At most one large step is open at a time. [GCC and Linux](https://github.com/lazy-fortran/fortos/blob/main/design/C.md) from machine code is worked on inside FortOS beside them.
 
 1. Sound base: all repositories green with one [shared CI workflow](https://github.com/lazy-fortran/fo/blob/main/.github/workflows/check.yml) that runs the last tested fo.
@@ -138,7 +139,7 @@ At most one large step is open at a time. [GCC and Linux](https://github.com/laz
 3. fortcache for fo, fpm and CMake.
 4. Terminal, network and processes in the [system interface](https://github.com/lazy-fortran/fortstd/blob/main/SYSTEM.md) of fortstd, with fortui and fortweb as first users.
 5. FortFront beyond Core with comments, contracts and the interfaces above. fo and fortad change to it.
-6. fortcheck with the findings of the old analysis, and fortfmt. fluff is archived. fo made smaller: one build graph, continuous testing on the ordinary cache.
+6. fortcheck with the findings of the old analysis, and fortfmt. fo made smaller: one build graph, continuous testing on the ordinary cache.
 7. ffc: system calling convention, object files, debug information, Fortran beyond Core, OpenMP with a library of its own in fortrt for programs without LLVM. C parser generated from the standard.
 
 Beside these steps, in small parts: fortfuzz with random input for the readers of fortstd, and fortstore, whose [disk format](https://github.com/lazy-fortran/fortstore/blob/main/FORMAT.md) is written. The library follows.
