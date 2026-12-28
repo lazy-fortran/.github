@@ -377,6 +377,7 @@ Certificates such as ISO 27001 are given to an organisation, not to software. Th
 | person leaves | two people for each service, written instructions | the second one has done it alone |
 | support | contract for what must run, our own hands for the rest | named person or company for each part |
 
+[TRUST.md](TRUST.md) says how a part of our own earns its place beside proven ones.
 For parts of our own, the missing outside review, the few maintainers and the short history are the largest risks. Therefore each has a public second option, open formats, and no important data exist only in it until both have been used side by side for a year.
 
 ## Steps
