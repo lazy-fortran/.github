@@ -109,7 +109,8 @@ Where both sides cannot be had, there are three ways, in this order:
 | further copies | none | off site within a day | off site within an hour, one that refuses deletion |
 | ends | when room is needed | when a person deletes it, earlier states stay for months | after its storage period |
 
-A name is confirmed only after its values are. Contradictions are refused when a class is set. More rules are in [dat](https://github.com/lazy-fortran/dat/blob/main/SCALE.md#rules-of-a-domain).
+A name is confirmed only after its values are. For a value with a tested recipe, [recipe, inputs and hash](https://github.com/lazy-fortran/dat/blob/main/MODEL.md#confirmed-by-its-recipe) at the required places are enough,
+if computing again is cheaper than copying. What came from outside is always copied. Contradictions are refused when a class is set. More rules are in [dat](https://github.com/lazy-fortran/dat/blob/main/SCALE.md#rules-of-a-domain).
 
 ### Decisions
 
@@ -123,6 +124,7 @@ A name is confirmed only after its values are. Contradictions are refused when a
 | cannot be deleted, must be erased | every copy may refuse deletion, the key is destroyed |
 | automatic decisions, control | automatic with a reason on request. Only a person decides about originals, keys, money and publication |
 | complete Slurm, SQL or Redis, small stack | the usual part. Whoever needs all of it runs the original at the border |
+| copying everything, computing again | the cheaper one for what has a recipe, always copies of what came from outside |
 | all cores for a computation, supervision | one core of a node stays with the system |
 
 ## Failure and failover
@@ -139,8 +141,8 @@ An entry is confirmed when Raft has it on the disks of a majority. Three machine
 | Failure | Reaction |
 |---|---|
 | request sent twice | it carries sender and number. The log keeps the last number and answer of each sender with an open claim, and answers a repetition with them |
-| machine with values | read elsewhere. New copies by many machines, the most endangered values first |
-| worker | its claim ends, the task runs again elsewhere. The first result that enters the log counts. A different second one is recorded as a finding and changes nothing |
+| machine with values | read elsewhere, or [computed again](https://github.com/lazy-fortran/dat/blob/main/MODEL.md#confirmed-by-its-recipe). New copies by many machines, the most endangered values first |
+| worker | its claim ends, the task [continues elsewhere](#stop-move-continue). The first result that enters the log counts. A different second one is recorded as a finding and changes nothing |
 | group of an MPI program | the whole program starts again, from its last saved state |
 | owner of a service or of an open file | it stops as soon as its claim cannot be extended. The next owner gets a higher number, and the log refuses changes with a lower one |
 | the majority is lost for good | reading goes on. A person starts a new group from the most recent copy with one command. It shows what may be missing, gets a new identity, and machines of the old group are refused from then on |
@@ -151,6 +153,29 @@ An entry is confirmed when Raft has it on the disks of a majority. Three machine
 - `current` reading asks the leader, which asks a majority. A claim on a file saves this for as long as it lasts.
 - A group lies in one building or in three. Other buildings follow later by a stated time.
 - A version is replaced one machine after the other. Two neighbouring versions understand each other. Members change through the log itself.
+
+## Stop, move, continue
+
+A saved state is a value like every other: encrypted, checked, only changed parts sent, readable on every machine. A job therefore moves by saving there and continuing here. Four ways, the first possible one is taken:
+
+| Way | Who saves | Works for | Not for | Precedents |
+|---|---|---|---|---|
+| run again | nobody | short tasks | long ones | Slurm requeue |
+| own state | the program, at a point that it chooses | every long simulation, also MPI and GPU, also on another kind of machine | programs without such a function | [HTCondor](https://htcondor.readthedocs.io/en/latest/users-manual/self-checkpointing-applications.html): the program writes its files and ends with code 85, then the files are safe before it goes on. [SCR](https://github.com/LLNL/scr) for MPI |
+| image of the processes | the system | programs without a change, same kind of processor, same files | open connections to others. GPU only with the [tool of the vendor](https://github.com/NVIDIA/cuda-checkpoint) | CRIU, DMTCP, [MANA](https://github.com/mpickpt/mana) for MPI |
+| image of a guest | the monitor | a complete system | devices passed through | live migration of virtual machines, [Remus](https://www.usenix.org/legacy/event/nsdi08/tech/full_papers/cully/cully.pdf) |
+
+| Event | What happens |
+|---|---|
+| machine shall go down, or a more important job comes | no new tasks. Running ones get a warning and the time to save, then continue elsewhere. Values with a single copy are copied. After that the machine reports that it can be switched off |
+| machine fails | claims end, other machines continue from the last saved state. Lost is the time since then. The best interval follows from the [duration of saving and the failure rate](https://github.com/lazy-fortran/dat/blob/main/MODEL.md#5-failure-and-redundancy) |
+| values are gone | copy, then parity, then recipe, back to the inputs. What cannot be restored is listed by name with everything that depends on it |
+
+**Services with high availability** put each change into the log before they answer, and a second machine follows the log and takes over within seconds. A memory image alone is not enough: it would forget what a client was already told.
+Remus shows the price of doing without the log: the output of the program is held back until the image has arrived, up to 40 times a second. This way stays open for foreign programs in a guest and is not planned.
+Two machines that compute in step are given up: every instruction would have to be repeatable, for twice the cost.
+
+State: FortOS saves and continues a whole Linux guest. The other ways are not built. Needed are, in this order: the claim with a warning, the saved state as an output of a task that has not ended, images of sealed jobs in FortOS and by CRIU on Linux.
 
 ## Kernel and programs
 
@@ -214,7 +239,7 @@ What can wait is decided later, by a measurement. Each has a border above, so th
 | 1 | stick that develops itself | it builds, tests and renews FortOS |
 | 2 | **own machines**: PC, Macs and a server share data, builds and tasks, with a copy off site | each machine can be switched off during work, and a new one is in use after one command |
 | 3 | models on these machines | a pair of different machines answers faster than the better one alone, or the split is dropped |
-| 4 | research cluster beside and then below Slurm | a real simulation runs unchanged, compared with BeeGFS or Lustre |
+| 4 | research cluster with saving and moving of jobs, beside and then below Slurm | a real simulation runs unchanged, compared with BeeGFS or Lustre |
 | 5 | teams: login, rights for several users, audit, S3 and SQL | an outside firm has reviewed it |
 
 Stage 2 in this order: the store in dat, a copy off site, a folder shared by two machines, the log on three machines, tasks where their data are.
