@@ -13,7 +13,7 @@ Most projects are young and change quickly. Each README says what works today.
 | [ffc](https://github.com/lazy-fortran/ffc) | Fortran compiler with a C mode. It translates itself and GCC 4.0.4 |
 | [dat](https://github.com/lazy-fortran/dat) | records where results come from and manages their data |
 
-The [architecture](https://github.com/lazy-fortran/.github/blob/main/ARCHITECTURE.md) says what the whole is to become and where one part ends and the next begins. The [design of the toolchain](https://github.com/lazy-fortran/.github/blob/main/TOOLCHAIN.md) shows how the parts fit together, what is planned and what is missing.
+The [architecture](https://github.com/lazy-fortran/.github/blob/main/ARCHITECTURE.md) says what the whole is to become and where one part ends and the next begins. The [options of the stack](https://github.com/lazy-fortran/.github/blob/main/STACK.md) compare public, own and hosted parts. The [design of the toolchain](https://github.com/lazy-fortran/.github/blob/main/TOOLCHAIN.md) shows how the parts fit together, what is planned and what is missing.
 
 ## Libraries
 

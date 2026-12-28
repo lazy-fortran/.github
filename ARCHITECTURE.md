@@ -1,6 +1,7 @@
 # Architecture of the stack
 
 Binding for all repositories. If another document says something else, this one counts. A change here is decided by a person. Everything else may be redesigned at any time, also what exists already.
+[STACK.md](STACK.md) lists what can stand in place of each part, public, our own or hosted, and what that costs.
 State: decided in December 2026, built only where a repository says so.
 
 ## Vision
