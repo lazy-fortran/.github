@@ -1,7 +1,7 @@
 # Design of the Lazy Fortran toolchain
 
 One command, small parts, one front end for all. The structure follows the Go tools and the libraries of Clang, the guarantees follow SPARK. This file owns the
-borders between the projects and the common order of work. Each repository plans only its own steps and links here.
+borders between the projects of the toolchain and their common order of work, inside the [architecture](ARCHITECTURE.md) of the whole stack. Each repository plans only its own steps and links here.
 
 ## Parts
 
@@ -18,14 +18,14 @@ borders between the projects and the common order of work. Each repository plans
 | [fortstd](https://github.com/lazy-fortran/fortstd) | standard library for programs | fortrt |
 | [fortplate](https://github.com/lazy-fortran/fortplate) | expands Fortran 2028 templates until compilers have them | |
 | [fo](https://github.com/lazy-fortran/fo) | the command: build, test, check, format, profile, documentation, dependencies, editors, agents | fx, FortFront, fortcheck, fortfmt, fortfuzz. Starts compilers as programs |
-| [fx](https://github.com/lazy-fortran/fx) | cache by content, build graph, scheduler and workers for tasks, servers for editors and agents | fortstd, fortweb |
-| [dat](https://github.com/lazy-fortran/dat) | origin, storage and repetition of data and results | fx, fortstd |
+| [fx](https://github.com/lazy-fortran/fx) | build graph, tasks, claims, choice of place and workers. Its cache moves to dat, and the program that uses fx supplies it | fortstd, fortweb |
+| [dat](https://github.com/lazy-fortran/dat) | store, origin and repetition of data and results, places, and the service for several machines | fx, fortstd |
 | [fortcov](https://github.com/lazy-fortran/fortcov) | reports of code coverage | |
 | [fortcache](https://github.com/lazy-fortran/fortcache) | cache of compiler results: key and stored files of one call of a compiler | fx |
 | [fpm-cache](https://github.com/lazy-fortran/fpm-cache) | the same cache as a compiler wrapper for fpm and CMake | fortcache |
-| [fortstore](https://github.com/lazy-fortran/fortstore), begun | values, sorted maps of values and names, on one or several machines. fx and dat keep their data in it | fortstd |
+| [fortstore](https://github.com/lazy-fortran/fortstore), begun | values, sorted maps of values and names. Becomes the folder `store` of dat, usable by itself | fortstd |
 
-`fortdb`, columns, indices and SQL above fortstore, begins only when fo or dat needs it. What all this does for agents is in [AI.md](AI.md).
+Columns, indices and SQL above the store begin only when fo or dat needs them, as a module of dat. What all this does for agents is in [AI.md](AI.md).
 
 C enters in ffc, beside FortFront. fo, fortcheck, fortfmt and fortad need Fortran only, so FortFront stays free of C.
 
