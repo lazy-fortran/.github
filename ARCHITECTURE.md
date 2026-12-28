@@ -108,7 +108,7 @@ Where both sides cannot be had, there are three ways, in this order:
 | | `scratch` | `work`, the default | `keep` |
 |---|---|---|---|
 | confirmed as soon as | written to one machine | on disk on one machine, on two as soon as the domain has two | on disk on two machines, or on one and in object storage |
-| survives | the end of the program | one machine, if there are two | one building |
+| survives | the end of the program | one machine if there are two, one building after a day | one machine, one building after an hour |
 | further copies | none | off site within a day | off site within an hour, one that refuses deletion |
 | ends | when room is needed | when a person deletes it, earlier states stay for months | after its storage period |
 
