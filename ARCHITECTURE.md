@@ -222,6 +222,15 @@ Every repository has one role. What exists may be merged, rewritten or ended if 
 
 A repository for the exchange of messages between machines is not needed: HTTP for commands, plain streams of values beside it. MPI stays inside a task.
 
+## Against bloat
+
+- **The plan is wide, the work is narrow.** Only the current [stage](#order) is built. The rest exists as a border that costs no code today.
+- A part is written when somebody uses it now, and a border gets a module of its own only with its second implementation.
+- No option without two users who need different things. A measured rule or a class comes first.
+- A new part names what it makes superfluous, and that is deleted in the same change.
+- The core knows no adapter. Without any of them it is complete and passes its tests.
+- The limits of size, speed and number of servers in the [requirements](#requirements) are tests. What breaks them is not taken in, however useful.
+
 ## Kept open
 
 What can wait is decided later, by a measurement. Each has a border above, so that a decision changes one module.
