@@ -8,6 +8,9 @@ State: decided in December 2026, built only where a repository says so.
 **One stack for data and computing that one person can understand, from a USB stick to a data center.** It is our own from the first machine code to the application,
 and it speaks the standards of everybody else. Whoever uses it says what is needed, not where and how. What it decides can be looked up and overruled.
 
+**Data and computing are one thing.** A cache keeps data to save computing. A recipe keeps computing to save data. Both are forms of the same value, and measured cost decides which form exists where.
+Cache, copy, backup, archive, exchange between machines and repair after a failure are therefore one decision and not six systems. Only what came from outside has no recipe: input of people, answers of AI, network, instruments.
+
 ## Requirements
 
 | # | Requirement | Tested by |
