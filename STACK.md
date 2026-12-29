@@ -69,7 +69,7 @@ The last column is a goal. Its libraries work within the limits in their README,
 | tasks | Slurm | Snakemake above Slurm | the same | [fx](https://github.com/lazy-fortran/fx) |
 | record of a run | files in git. [dat](https://github.com/lazy-fortran/dat) once `dat run` exists | DVC or Snakemake | the same | dat, planned |
 | tables | DuckDB on Parquet | DuckDB, Polars, Delta Lake | the same | dat, planned |
-| history of code | git with any forge | the same | the same | git format in dat, planned |
+| history of code | git with any forge | the same | the same | git, its packs in fortstor, planned |
 | models | llama.cpp | vLLM, SGLang, MLX | any | [fortai](https://github.com/lazy-fortran/fortai) |
 | system | Linux | Linux | Linux | [FortOS](https://github.com/lazy-fortran/fortos), GPU in a Linux guest, planned |
 
@@ -175,7 +175,7 @@ The ladder starts with the most useful replacement. Each rung stands alone and c
 | 7 | Slurm | fx | same tasks on laptop, Mac and server | no priorities, no users, no jobs over several machines yet |
 | 8 | vLLM (79 direct dependencies), llama.cpp | fortai | small enough to read | few models, slower with long texts |
 | 9 | gfortran | ffc | path from the first machine code, no foreign code | translates less of Fortran and optimises less. gfortran stays as comparison |
-| 10 | restic with S3 or Ceph | dat with its store | cost rule, one history for all | young. restic remains the second copy |
+| 10 | restic with S3 or Ceph | fortstor with dat | cost rule, one history for all | young. restic remains the second copy |
 | 11 | Linux | FortOS | small and complete | drivers, programs that need all of Linux |
 
 **Better kept public:**
@@ -277,12 +277,12 @@ JOREK, MARS, GENE, ORB5, ASTRA, TRANSP and others give access only on request or
 
 | Data | Form | Public tools | Our own |
 |---|---|---|---|
-| fields, distributions, equilibria | NetCDF-4 or HDF5, never changed, named by their hash | NetCDF library, xarray | fortio, store of dat |
+| fields, distributions, equilibria | NetCDF-4 or HDF5, never changed, named by their hash | NetCDF library, xarray | fortio, fortstor |
 | fields read in small pieces from object storage | Zarr, with versions through [Icechunk](https://github.com/earth-mover/icechunk) | zarr, Icechunk | not planned |
-| list of runs, scans, results as numbers | Parquet, with Delta Lake as soon as several write | [delta-rs](https://github.com/delta-io/delta-rs) (2 dependencies, no Spark), DuckDB, Polars | tables of dat, planned, readable as Delta Lake |
+| list of runs, scans, results as numbers | Parquet, with Delta Lake as soon as several write | [delta-rs](https://github.com/delta-io/delta-rs) (2 dependencies, no Spark), DuckDB, Polars | tables above fortstor, planned, readable as Delta Lake |
 | changes of many people within seconds | rows in a database | PostgreSQL | the same border |
 | meaning and units | IMAS data dictionary | [IMAS-Python](https://github.com/iterorganization/IMAS-Python) | reader above fortio, planned |
-| code, inputs written by people, records | text in git | git | git format in dat, planned |
+| code, inputs written by people, records | text in git | git | git, its packs in fortstor, planned |
 | publication | ordinary files with [RO-Crate](https://www.researchobject.org/ro-crate/), DOI | Zenodo | export of dat, planned |
 
 Rules for every option:

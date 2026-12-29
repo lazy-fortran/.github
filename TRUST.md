@@ -29,7 +29,7 @@ $$
 
 but only for cases drawn in the same way. A thousand repetitions of one sequence count as one. More tests of the same kind make \(p\) small, only another kind of test widens what \(p\) speaks about.
 
-First trial, 28 December 2026, with our [encrypted store](https://github.com/lazy-fortran/fortstore): its test always used the same random numbers and passed. With 60 other sequences 45 runs failed.
+First trial, 28 December 2026, with our [encrypted store](https://github.com/lazy-fortran/fortstor): its test always used the same random numbers and passed. With 60 other sequences 45 runs failed.
 
 | Found | Kind | Data lost |
 |---|---|---|

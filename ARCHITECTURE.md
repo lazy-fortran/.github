@@ -2,6 +2,7 @@
 
 Binding for all repositories. If another document says something else, this one counts. A change here is decided by a person. Everything else may be redesigned at any time, also what exists already.
 [STACK.md](STACK.md) lists what can stand in place of each part, public, our own or hosted, and what that costs.
+[STORAGE.md](STORAGE.md) says which part stores what, and compares related projects.
 [TRUST.md](TRUST.md) says how new parts are tested against proven ones, and what they may be used for until then.
 State: decided in December 2026, built only where a repository says so.
 
@@ -62,12 +63,12 @@ programs        our own                          everybody else's
                    |                                    |          adapters, without data of their own
                    +------------------+-----------------+
                                       |
-service on each machine      data (dat, store)   tasks (fx)        one program, two libraries
+service on each machine      data (fortstor)     tasks (fx)        one program, two libraries
                                       |
 system interface             FortOS  or  Linux  or  macOS
 ```
 
-- **One service, two libraries.** One program on each machine keeps data and runs tasks, so that work goes to its data. The service belongs to dat, which uses fx. fx does not know dat: it asks for values and names through
+- **One service, two libraries.** One program on each machine keeps data and runs tasks, so that work goes to its data. The service is a small part of dat, which joins both libraries. fx does not know fortstor: it asks for values and names through
   the operations above, and the program that uses fx supplies them. Either half can stand on Slurm or S3 instead.
 - **Without the service** the same libraries work inside a program, and copying and repair happen only while one runs. A single machine needs no resident process. Machines that share data run the service.
 - **Vertical integration is an optimisation, never a condition.** FortOS may save copies and changes between programs. The result is the same on Linux.
@@ -211,10 +212,11 @@ Every repository has one role. What exists may be merged, rewritten or ended if 
 |---|---|---|
 | language | ffc, fortfront, fortrt, fortgram, standard, fortcheck, fortfmt | as planned in [TOOLCHAIN.md](TOOLCHAIN.md) |
 | system | [fortos](https://github.com/lazy-fortran/fortos), [fortstd](https://github.com/lazy-fortran/fortstd) | fortstd owns the system interface |
-| data | [dat](https://github.com/lazy-fortran/dat) | takes in fortstore. Classes, places, log with Raft, tables and search live here, and the service |
+| data | [fortstor](https://github.com/lazy-fortran/fortstor) | stays a library of its own. Contents, names, folders, history, classes, places and the log with Raft live here. Tables and search become libraries above it |
+| research data | [dat](https://github.com/lazy-fortran/dat) | origin, repetition and publication of results, and the service |
 | tasks | [fx](https://github.com/lazy-fortran/fx) | gives up its store. Tasks, claims, choice of place, workers. Runs above Slurm, and answers its commands |
 | code | [fo](https://github.com/lazy-fortran/fo) | uses both libraries. `gremlin` becomes background tasks of fx |
-| cache of compilers | [fortcache](https://github.com/lazy-fortran/fortcache), [fpm-cache](https://github.com/lazy-fortran/fpm-cache) | only the key of a compiler call stays, stored in dat. One repository is enough |
+| cache of compilers | [fortcache](https://github.com/lazy-fortran/fortcache), [fpm-cache](https://github.com/lazy-fortran/fpm-cache) | only the key of a compiler call stays, stored in fortstor. One repository is enough |
 | network | [fortweb](https://github.com/lazy-fortran/fortweb) | HTTP for every service. Later TLS in `fortcrypt` |
 | tools for agents | [fortmcp](https://github.com/lazy-fortran/fortmcp) | adapter for every command |
 | formats | [fortzip](https://github.com/lazy-fortran/fortzip), [fortio](https://github.com/lazy-fortran/fortio) | compression for the store, NetCDF and HDF5 above values, later Parquet |
@@ -256,4 +258,4 @@ What can wait is decided later, by a measurement. Each has a border above, so th
 | 4 | research cluster with saving and moving of jobs, beside and then below Slurm | a real simulation runs unchanged, compared with BeeGFS or Lustre |
 | 5 | teams: login, rights for several users, audit, S3 and SQL | an outside firm has reviewed it |
 
-Stage 2 in this order: the store in dat, a copy off site, a folder shared by two machines, the log on three machines, tasks where their data are.
+Stage 2 in this order: the store in a folder on Linux, a copy off site, a folder shared by two machines, the log on three machines, tasks where their data are.
