@@ -18,14 +18,14 @@ borders between the projects of the toolchain and their common order of work, in
 | [fortstd](https://github.com/lazy-fortran/fortstd) | standard library for programs | fortrt |
 | [fortplate](https://github.com/lazy-fortran/fortplate) | expands Fortran 2028 templates until compilers have them | |
 | [fo](https://github.com/lazy-fortran/fo) | the command: build, test, check, format, profile, documentation, dependencies, editors, agents | fx, FortFront, fortcheck, fortfmt, fortfuzz. Starts compilers as programs |
-| [fx](https://github.com/lazy-fortran/fx) | build graph, tasks, claims, choice of place and workers. Its cache moves to dat, and the program that uses fx supplies it | fortstd, fortweb |
-| [dat](https://github.com/lazy-fortran/dat) | store, origin and repetition of data and results, places, and the service for several machines | fx, fortstd |
+| [fx](https://github.com/lazy-fortran/fx) | build graph, tasks, claims, choice of place and workers. Its cache moves to fortstor, and the program that uses fx supplies it | fortstd, fortweb |
+| [dat](https://github.com/lazy-fortran/dat) | origin, repetition and publication of results, and the service for several machines | fortstor, fx, fortstd |
 | [fortcov](https://github.com/lazy-fortran/fortcov) | reports of code coverage | |
 | [fortcache](https://github.com/lazy-fortran/fortcache) | cache of compiler results: key and stored files of one call of a compiler | fx |
 | [fpm-cache](https://github.com/lazy-fortran/fpm-cache) | the same cache as a compiler wrapper for fpm and CMake | fortcache |
-| [fortstore](https://github.com/lazy-fortran/fortstore), begun | values, sorted maps of values and names. Becomes the folder `store` of dat, usable by itself | fortstd |
+| [fortstor](https://github.com/lazy-fortran/fortstor), begun | all [storage](STORAGE.md): values, sorted maps of values and names, folders, history, places | |
 
-Columns, indices and SQL above the store begin only when fo or dat needs them, as a module of dat. What all this does for agents is in [AI.md](AI.md).
+Columns, indices and SQL above the store begin only when fo or dat needs them, as libraries of their own. What all this does for agents is in [AI.md](AI.md).
 
 C enters in ffc, beside FortFront. fo, fortcheck, fortfmt and fortad need Fortran only, so FortFront stays free of C.
 
@@ -142,7 +142,7 @@ At most one large step is open at a time. [GCC and Linux](https://github.com/laz
 6. fortcheck with the findings of the old analysis, and fortfmt. fo made smaller: one build graph, continuous testing on the ordinary cache.
 7. ffc: system calling convention, object files, debug information, Fortran beyond Core, OpenMP with a library of its own in fortrt for programs without LLVM. C parser generated from the standard.
 
-Beside these steps, in small parts: fortfuzz with random input for the readers of fortstd, and fortstore, whose [disk format](https://github.com/lazy-fortran/fortstore/blob/main/FORMAT.md) is written. The library follows.
+Beside these steps, in small parts: fortfuzz with random input for the readers of fortstd, and fortstor, whose [disk format](https://github.com/lazy-fortran/fortstor/blob/main/FORMAT.md) is written. The library follows.
 
 Documentation: fo writes it. [fdoc](https://github.com/lazy-fortran/fdoc) reads projects of FORD and shares no code with fo yet. One of the two keeps the
 work after step 6, when both can use the new FortFront.
