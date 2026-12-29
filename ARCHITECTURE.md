@@ -37,7 +37,7 @@ Cache, copy, backup, archive, exchange between machines and repair after a failu
 | task | values in, values out, can run anywhere and again | list of tasks in a log |
 | service | keeps a state that changes, has one owner at a time | claim in a log |
 
-- A **domain** is a project, a person or a job with a key, a class and a log of its own. Domains do not wait for each other.
+- A **domain** is a project, a person or a job with a key, a class and a log of its own. In fortstor it is called a vault. Domains do not wait for each other.
 - A **claim** is the right to run one task, own one service or write one open file. The log grants it for some seconds with a number that only grows, and its owner extends it.
 - The **cost rule** compares storing, moving and computing again by measured time, price and risk of loss, and takes the cheapest.
 
