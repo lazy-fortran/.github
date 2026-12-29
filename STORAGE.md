@@ -70,6 +70,20 @@ Packs are the same bytes at every place. Only the lowest module differs, so a st
 
 fortstor itself is the same source on both. What works only in FortOS today, such as writing to a bare disk, is to follow on Linux.
 
+### Changing disks
+
+A store on one disk is all that works today. Several disks are planned, each as a place of its own, without a fixed array: every pack can lie on any disk.
+
+| Wish | Way | Condition |
+|---|---|---|
+| larger disk or partition | it has more regions of 64 MB. The size is read when the store opens, and nothing else in the format depends on it | not tested yet |
+| smaller one | packs of the last regions move forward first | planned |
+| add a disk | new packs go there, old ones move in the background | planned |
+| remove one while running | its packs are copied elsewhere first, then it is released | planned, enough room elsewhere |
+| one fails while running | reading goes on from copies or parity, and the missing ones are made again | planned, only for data that had a second copy, and hardware that allows the exchange |
+| hybrid: SSD, hard disk, S3 | writes go to the SSD, packs that are rarely read move down | planned |
+| disks of different size | each takes packs according to its room | planned, copies never on the same disk |
+
 ## Search and AI
 
 An index is a result like compiled code: computed from a named state, kept in fortstor, computed again only for what changed. All of this is planned.
