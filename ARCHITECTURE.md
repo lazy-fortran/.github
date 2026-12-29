@@ -214,7 +214,7 @@ Every repository has one role. What exists may be merged, rewritten or ended if 
 | system | [fortos](https://github.com/lazy-fortran/fortos), [fortstd](https://github.com/lazy-fortran/fortstd) | fortstd owns the system interface |
 | data | [fortstor](https://github.com/lazy-fortran/fortstor) | stays a library of its own. Contents, names, folders, history, classes, places and the log with Raft live here. Tables and search become libraries above it |
 | research data | [dat](https://github.com/lazy-fortran/dat) | origin, repetition and publication of results, and the service |
-| tasks | [fx](https://github.com/lazy-fortran/fx) | gives up its store. Tasks, claims, choice of place, workers. Runs above Slurm, and answers its commands |
+| tasks | [fx](https://github.com/lazy-fortran/fx) | gives up its store and is then called fortsched. Its general helpers move to fortstd. Tasks, claims, choice of place, workers. Runs above Slurm, and answers its commands |
 | code | [fo](https://github.com/lazy-fortran/fo) | uses both libraries. `gremlin` becomes background tasks of fx |
 | cache of compilers | [fortcache](https://github.com/lazy-fortran/fortcache), [fpm-cache](https://github.com/lazy-fortran/fpm-cache) | only the key of a compiler call stays, stored in fortstor. One repository is enough |
 | network | [fortweb](https://github.com/lazy-fortran/fortweb) | HTTP for every service. Later TLS in `fortcrypt` |
