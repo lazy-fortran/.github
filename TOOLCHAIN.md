@@ -107,7 +107,7 @@ A check runs without being asked only if false alarms are practically excluded.
 
 ## Order
 
-Done: steps 1 to 4 and 6. In step 5 only fortad has not changed yet. Of step 7, ffc translates C and Fortran to WebAssembly.
+Done: steps 1 to 6. Of step 7, ffc translates C and Fortran to WebAssembly.
 
 At most one large step is open at a time. GCC and Linux from machine code is worked on inside FortOS beside them.
 
@@ -115,7 +115,7 @@ At most one large step is open at a time. GCC and Linux from machine code is wor
 2. fo raises the pins of our own libraries when a project is built, `fo update` those of all dependencies. A raise stays only if the tests pass.
 3. One cache in fo for projects of fpm and CMake.
 4. Terminal, network and processes in the [system interface](https://github.com/lazy-fortran/fortstd/blob/main/SYSTEM.md) of fortstd, with fortui and fortweb as first users.
-5. FortFront beyond Core with comments, contracts and the interfaces above. fortad changes to it.
+5. FortFront beyond Core with comments, contracts and the interfaces above, also for fortad.
 6. fortcheck with the findings of the old analysis, and fortfmt. fo made smaller.
 7. ffc: system calling convention, object files, debug information, Fortran beyond Core, OpenMP with a library of its own in fortrt for programs without LLVM. C parser generated from the standard.
 
