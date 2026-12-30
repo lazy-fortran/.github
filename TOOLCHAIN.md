@@ -17,11 +17,11 @@ borders between the projects of the toolchain and their common order of work, in
 | [fortrt](https://github.com/lazy-fortran/fortrt) | runtime library, also for other compilers, and C library for the C mode | |
 | [fortstd](https://github.com/lazy-fortran/fortstd) | standard library for programs | fortrt |
 | [fortplate](https://github.com/lazy-fortran/fortplate) | expands Fortran 2028 templates until compilers have them | |
-| [fo](https://github.com/lazy-fortran/fo) | the command: build, test, check, format, profile, documentation, dependencies, editors, agents | fx, FortFront, fortcheck, fortfmt, fortfuzz. Starts compilers as programs |
-| [fx](https://github.com/lazy-fortran/fx) | build graph, tasks, claims, choice of place and workers. Its cache moves to fortstor, and the program that uses fx supplies it | fortstd, fortweb |
-| [dat](https://github.com/lazy-fortran/dat) | origin, repetition and publication of results, and the service for several machines | fortstor, fx, fortstd |
+| [fo](https://github.com/lazy-fortran/fo) | the command: build, test, check, format, profile, documentation, dependencies, editors, agents | fortsched, FortFront, fortcheck, fortfmt, fortfuzz. Starts compilers as programs |
+| [fortsched](https://github.com/lazy-fortran/fortsched) | build graph, tasks, claims, choice of place and workers. Its cache moves to fortstor, and the program that uses fortsched supplies it | fortstd, fortweb |
+| [dat](https://github.com/lazy-fortran/dat) | origin, repetition and publication of results, and the service for several machines | fortstor, fortsched, fortstd |
 | [fortcov](https://github.com/lazy-fortran/fortcov) | reports of code coverage | |
-| [fortcache](https://github.com/lazy-fortran/fortcache) | cache of compiler results: key and stored files of one call of a compiler | fx |
+| [fortcache](https://github.com/lazy-fortran/fortcache) | cache of compiler results: key and stored files of one call of a compiler | fortsched |
 | [fpm-cache](https://github.com/lazy-fortran/fpm-cache) | the same cache as a compiler wrapper for fpm and CMake | fortcache |
 | [fortstor](https://github.com/lazy-fortran/fortstor), begun | all [storage](STORAGE.md): values, sorted maps of values and names, folders, history, places | |
 

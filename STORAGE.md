@@ -33,8 +33,8 @@ Equal contents have the same hash and are stored once within a vault.
 | Part | Task | Does not know |
 |---|---|---|
 | [fortstor](https://github.com/lazy-fortran/fortstor) | today contents, names, sorted lists, encryption, cleaning. Next folders and history, still in the Linux layer of FortOS. Planned copies, parity, tiers, more kinds of devices, order of names on several machines | how a result was made, SQL, search, research |
-| [fx](https://github.com/lazy-fortran/fx) | tasks: what depends on what, where it runs, computing again. A [scheduler and workers](https://github.com/lazy-fortran/fx/blob/main/doc/TASKS.md) for Linux and FortOS exist, no program uses them for daily work yet. Gets a few store operations from the program that uses it | passwords, disks, history |
-| [dat](https://github.com/lazy-fortran/dat) | research data: which code and inputs made a result, repeat it, publish it. Later also the small service `dat serve`, which joins fortstor and fx on machines that share data | formats on disk |
+| [fortsched](https://github.com/lazy-fortran/fortsched) | tasks: what depends on what, where it runs, computing again. A [scheduler and workers](https://github.com/lazy-fortran/fortsched/blob/main/doc/TASKS.md) for Linux and FortOS exist, no program uses them for daily work yet. Gets a few store operations from the program that uses it | passwords, disks, history |
+| [dat](https://github.com/lazy-fortran/dat) | research data: which code and inputs made a result, repeat it, publish it. Later also the small service `dat serve`, which joins fortstor and fortsched on machines that share data | formats on disk |
 | [fo](https://github.com/lazy-fortran/fo), [fortcache](https://github.com/lazy-fortran/fortcache) | what a build result depends on | formats on disk |
 | tables and SQL, search | libraries of their own above fortstor, planned | formats on disk |
 | FortOS | gives the disk to one program, `store`, and asks for the password | the content of the store |
@@ -47,7 +47,7 @@ Equal contents have the same hash and are stored once within a vault.
 | shared folders | NFS adapter, planned second. Kubernetes can use it through its driver for NFS |
 | block storage | adapter (NBD or NVMe over TCP), only if somebody needs it |
 | replication, RAID, backup, tiers | one rule for copies of packs, planned. A backup is a device that refuses deletion |
-| cost model | storing: fortstor. Computing: fx. A program states only that a content can be made again, and at which price |
+| cost model | storing: fortstor. Computing: fortsched. A program states only that a content can be made again, and at which price |
 | federation | each vault has one home that orders its names. Other sites hold copies, planned |
 | git | runs unchanged on files. Later a [helper](https://git-scm.com/docs/gitremote-helpers) for `git push fortstor::project`, which keeps the packs of git whole and its branches as names, planned |
 | GitLab, Forgejo | shall run unchanged on the mounted folder and the S3 adapter, with PostgreSQL and Redis, planned. Their database is the case to measure first |
@@ -96,8 +96,8 @@ An index is a result like compiled code: computed from a named state, kept in fo
 | tell what changed since the last index | fortstor, by comparing two maps |
 | cut into passages: procedures, sections, tables | [FortFront](https://github.com/lazy-fortran/fortfront), which reads Fortran, for code, the libraries of each document format |
 | compute vectors, answer | [fortai](https://github.com/lazy-fortran/fortai) or an external model |
-| run this in the background | fx |
-| words, names, relations, vectors, ranking | the search library |
+| run this in the background | fortsched |
+| words, names, relations, vectors, ranking | `fortsearch` |
 | offer it to agents | MCP, through [fortmcp](https://github.com/lazy-fortran/fortmcp). [Forty](https://github.com/lazy-fortran/forty) is one user |
 
 So fortstor contains no AI, yet every index knows the state it belongs to, and each passage found has a hash and an origin. Words, names and relations come first, vectors when they [measurably help](AI.md#retrieval).
@@ -139,7 +139,7 @@ The idea is old and in wide use. [Venti](https://en.wikipedia.org/wiki/Venti_(so
 | errors that appear only with several machines | rare orders of events | simulated failures day and night, as [TigerBeetle](https://docs.tigerbeetle.com/concepts/safety/) does, before a second machine holds the only copy |
 | a folder on another file system | Ceph gave this up after ten years: slow transactions and slow large folders | few large packs instead of one file for each content. Speed is measured against the plain folder. On network file systems no cleaning until their locks are tested |
 | many small changes in place | a sorted list is a tree, and each change writes new nodes from the leaf up to the root | databases are measured before anybody relies on them |
-| a very large vault | its changes have one order, and version 1 of the format reaches about 100 million contents | split the vault, or extend the format. No transaction across two vaults |
+| a very large vault | its changes have one order, and the draft of the format reaches about 100 million contents | the format is extended to 10 billion before version 1 is final. No transaction across two vaults |
 | sizes reveal a known file | restic cuts at places that depend on a secret, ours are the same for everybody | decide before the first copy at a foreign provider, since after a later change old and new packs no longer share equal parts |
 | the hash function ages | [each one did so far](https://valerieaurora.org/hash.html) | the format names its version, and a way to a new hash is tested early |
 | lost password | nobody can help | recovery key on paper, tested once |

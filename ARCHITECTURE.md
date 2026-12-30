@@ -21,7 +21,7 @@ Cache, copy, backup, archive, exchange between machines and repair after a failu
 |---|---|---|
 | 1 | What is confirmed survives the failures that its [class](#classes) names, and a mistake of its user | failures at every write, in simulation and on machines |
 | 2 | Existing programs run unchanged and get the results they get under Linux | a named list of programs with their own test suites. Known differences stand beside it |
-| 3 | Safe without a decision: encrypted on every disk and on every way out, denied by default, every change on record | attacks by a stolen disk, a storage provider, another user, an agent and a program with an error |
+| 3 | Safe without a decision: encrypted on every disk and on every way out unless a domain is declared open when it is created, denied by default, every change on record | attacks by a stolen disk, a storage provider, another user, an agent and a program with an error |
 | 4 | One program for every size | the benchmark of one machine loses less than 2 % by a feature for several machines |
 | 5 | Works at every size as the [table](#failure-and-failover) says, without a network and after a failure | cutting links and power during work |
 | 6 | Fast | published comparison with the best system for each use, with the same safety. A mode counts as finished within a factor of 1.5 |
@@ -53,7 +53,7 @@ The architecture consists of its borders. Behind each stands at least one implem
 | system: [interface in fortstd](https://github.com/lazy-fortran/fortstd/blob/main/SYSTEM.md) | files, confined programs, memory, network, clock | FortOS | Linux, macOS, Windows |
 | place for values | add if absent, read, list, remove | bare disk | folder, S3, Ceph, tape |
 | order of names, one kind for each domain | read, change all or none | lock on one machine, or three or five machines with a majority | conditional writes of S3 |
-| execution of tasks | start, follow, stop, result | workers of fx | Slurm, rented machines |
+| execution of tasks | start, follow, stop, result | workers of fortsched | Slurm, rented machines |
 | computing device | load, run, copy | processor | CUDA in Linux, Metal in macOS, in a worker of its own |
 | language | standard Fortran | ffc | gfortran, LFortran |
 
@@ -64,13 +64,13 @@ programs        our own                          everybody else's
                    |                                    |          adapters, without data of their own
                    +------------------+-----------------+
                                       |
-service on each machine      data (fortstor)     tasks (fx)        one program, two libraries
+service on each machine      data (fortstor)     tasks (fortsched)        one program, two libraries
                                       |
 system interface             FortOS  or  Linux  or  macOS
 ```
 
-- **One service, two libraries.** One program on each machine keeps data and runs tasks, so that work goes to its data. The service is a small part of dat, which joins both libraries. fx does not know fortstor: it asks for values and names through
-  the operations above, and the program that uses fx supplies them. Either half can stand on Slurm or S3 instead.
+- **One service, two libraries.** One program on each machine keeps data and runs tasks, so that work goes to its data. The service is a small part of dat, which joins both libraries. fortsched does not know fortstor: it asks for values and names through
+  the operations above, and the program that uses fortsched supplies them. Either half can stand on Slurm or S3 instead.
 - **Without the service** the same libraries work inside a program, and copying and repair happen only while one runs. A single machine needs no resident process. Machines that share data run the service.
 - **Vertical integration is an optimisation, never a condition.** FortOS may save copies and changes between programs. The result is the same on Linux.
 
@@ -128,6 +128,7 @@ if computing again is cheaper than copying. What came from outside is always cop
 | memory that looks shared between machines | given up. Values can be read everywhere, exchange stays visible in the program |
 | own drivers for GPUs, small kernel | no drivers. GPU memory and time are still objects with rights and budgets. A worker runs in a Linux guest or on macOS |
 | storage provider sees nothing, search on the server | storage never has a key. Members and machines marked as trusted have one |
+| encrypted everywhere, read without a copy | encrypted by default. The contents of an open domain are only checked for damage. The mode is fixed when the domain is created, and a change means copying into a new one |
 | cannot be deleted, must be erased | every copy may refuse deletion, the key is destroyed |
 | automatic decisions, control | automatic with a reason on request. Only a person decides about originals, keys, money and publication |
 | complete Slurm, SQL or Redis, small stack | the usual part. Whoever needs all of it runs the original at the border |
@@ -215,15 +216,16 @@ Every repository has one role. What exists may be merged, rewritten or ended if 
 | system | [fortos](https://github.com/lazy-fortran/fortos), [fortstd](https://github.com/lazy-fortran/fortstd) | fortstd owns the system interface |
 | data | [fortstor](https://github.com/lazy-fortran/fortstor) | stays a library of its own. Contents, names, folders, history, classes, places and the log with Raft live here. Tables and search become libraries above it |
 | research data | [dat](https://github.com/lazy-fortran/dat) | origin, repetition and publication of results, and the service |
-| tasks | [fx](https://github.com/lazy-fortran/fx) | gives up its store and is then called fortsched. Its general helpers move to fortstd. Tasks, claims, choice of place, workers. Runs above Slurm, and answers its commands |
-| code | [fo](https://github.com/lazy-fortran/fo) | uses both libraries. `gremlin` becomes background tasks of fx |
+| tasks | [fortsched](https://github.com/lazy-fortran/fortsched) | formerly fx. Gives up its store. Its general helpers move to fortstd. Tasks, claims, choice of place, workers. Runs above Slurm, and answers its commands |
+| code | [fo](https://github.com/lazy-fortran/fo) | uses both libraries. `gremlin` becomes background tasks of fortsched |
 | cache of compilers | [fortcache](https://github.com/lazy-fortran/fortcache), [fpm-cache](https://github.com/lazy-fortran/fpm-cache) | only the key of a compiler call stays, stored in fortstor. One repository is enough |
-| network | [fortweb](https://github.com/lazy-fortran/fortweb) | HTTP for every service. Later TLS in `fortcrypt` |
+| network | [fortweb](https://github.com/lazy-fortran/fortweb) | HTTP for every service. TLS in `fortcrypt`, planned |
+| search | `fortsearch`, planned | index of words and ranking as a library above fortstor, for the web, documents and code |
 | tools for agents | [fortmcp](https://github.com/lazy-fortran/fortmcp) | adapter for every command |
 | formats | [fortzip](https://github.com/lazy-fortran/fortzip), [fortio](https://github.com/lazy-fortran/fortio) | compression for the store, NetCDF and HDF5 above values, later Parquet |
 | models | [fortai](https://github.com/lazy-fortran/fortai) | worker and service for models. llama.cpp, vLLM and MLX run beside it as programs behind the same border |
 | applications | forty, fortshell, fortedit, fortgit, fortterm, fortoffice | use the core for documents, history and agents |
-| ended | fortyard | its build cache and merge queue come back as uses of dat and fx |
+| ended | fortyard | its build cache and merge queue come back as uses of dat and fortsched |
 
 A repository for the exchange of messages between machines is not needed: HTTP for commands, plain streams of values beside it. MPI stays inside a task.
 
@@ -260,3 +262,4 @@ What can wait is decided later, by a measurement. Each has a border above, so th
 | 5 | teams: login, rights for several users, audit, S3 and SQL | an outside firm has reviewed it |
 
 Stage 2 in this order: the store in a folder on Linux, a copy off site, a folder shared by two machines, the log on three machines, tasks where their data are.
+The first large user is a web search engine with more than 100 million pages. It needs the folder, object storage and the layers between them first, then `fortsearch`, then `fortcrypt`.
