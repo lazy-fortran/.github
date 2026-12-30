@@ -59,18 +59,18 @@ robust, auditable and cheap to review.
 
 ## Languages and interfaces
 
-- Fortran for numerics. Closed-form expressions evaluated per point, such as
+- Fortran for everything we write: numerics, command-line tools, servers and
+  user interfaces. Closed-form expressions evaluated per point, such as
   metric coefficients or element kernels, are generated with
   [fortsym](https://github.com/lazy-fortran/fortsym) instead of written by
   hand.
-- Go for general-purpose code, command-line tools, servers and pipelines.
-- Thin JavaScript, TypeScript, Swift or Kotlin front ends over a Go or Fortran
-  library.
+- Another language only where a platform demands it, as thin as possible:
+  JavaScript in browsers, Swift or Kotlin on telephones. Existing Go programs
+  stay until a Fortran part replaces them.
 - Python for scripts and for separate machine-learning worker processes.
-  Python is never a build or runtime dependency of a Go or Fortran library or
-  server.
+  Python is never a build or runtime dependency of a library or server.
 - Components in one process call each other through the C ABI (Fortran
-  `bind(C)`, Go cgo). Separate processes use HTTP/JSON for control and HDF5,
+  `bind(C)`). Separate processes use HTTP/JSON for control and HDF5,
   NetCDF or a binary record format documented in the repository for bulk
   data. HPC jobs use MPI.
 

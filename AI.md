@@ -34,7 +34,7 @@ often with plain `grep`, a word index or vectors. Search saves words and time, b
 
 ## Network
 
-- **A page from the web becomes a value** with address and time. A quotation can then be checked later, and a repeated run reads the same page.
+- **A page from the web becomes a value** with address and time. A quotation can then be checked later, and a repeated run reads the same page. The [search engine](ARCHITECTURE.md#first-service) keeps every version of a page, so an agent quotes hash and passage instead of an address that changes.
 - **Connections belong to the job**: a list of permitted names, a limit of bytes, a record. The program sees no password: the service that opens the connection adds it.
 - **Waiting is cheap.** Many slow answers of models and servers arrive in the one queue of the [system interface](https://github.com/lazy-fortran/fortstd/blob/main/SYSTEM.md).
 

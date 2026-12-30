@@ -39,7 +39,8 @@ Cache, copy, backup, archive, exchange between machines and repair after a failu
 | service | keeps a state that changes, has one owner at a time | claim in a log |
 
 - A **domain** is a project, a person or a job with a key, a class and a log of its own. In fortstor it is called a vault. Domains do not wait for each other.
-- A **claim** is the right to run one task, own one service or write one open file. The log grants it for some seconds with a number that only grows, and its owner extends it.
+- A **claim** is the right to run one task, own one service, write one open file or visit one foreign site. The log grants it for some seconds with a number that only grows, and its owner extends it.
+- What comes from **outside**, such as a web page, a measurement or a mail, enters through a service and never through a task, since it cannot be repeated. It is an [original](https://github.com/lazy-fortran/dat/blob/main/MODEL.md#originals). Everything computed from it is a result of tasks.
 - The **cost rule** compares storing, moving and computing again by measured time, price and risk of loss, and takes the cheapest.
 
 Everything offered is a combination of these four. A feature that needs a fifth is redesigned. The [model](https://github.com/lazy-fortran/dat/blob/main/MODEL.md) gives the laws and the cost rule.
@@ -262,4 +263,20 @@ What can wait is decided later, by a measurement. Each has a border above, so th
 | 5 | teams: login, rights for several users, audit, S3 and SQL | an outside firm has reviewed it |
 
 Stage 2 in this order: the store in a folder on Linux, a copy off site, a folder shared by two machines, the log on three machines, tasks where their data are.
-The first large user is a web search engine with more than 100 million pages. It needs the folder, object storage and the layers between them first, then `fortsearch`, then `fortcrypt`.
+
+### First service
+
+The first serious service is a search engine for more than 100 million web pages, and later for own files, mail and code. It drives stage 2, because it needs nearly every part of the core at once and never stops running.
+
+| Part of the core | Proved by the search engine |
+|---|---|
+| originals and results | pages are kept, text and index are computed again when a parser improves |
+| names with versions | each page at each time it was fetched |
+| layers | an SSD with a fixed limit above object storage, without rewriting data to make room |
+| sealed tasks | hostile input from the whole web is parsed without a right to anything else |
+| claims | thousands of crawlers on foreign computers that may vanish or lie |
+| domains | an open one for the web, encrypted ones for accounts and own files, one question to several |
+| one kind of server | the search engine is a library in the service of dat, not a server of its own |
+| agents as users | the same four questions as for a person: find, read, related, changed since |
+
+Order: the folder, object storage and the layers between them, the service, `fortsearch`, `fortcrypt`. A general part that it needs is built in its library, and a limit or rule here that does not hold under this load is changed.
