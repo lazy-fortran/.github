@@ -55,7 +55,7 @@ The architecture consists of its borders. Behind each stands at least one implem
 | place for values | add if absent, read, list, remove | bare disk | folder, S3, Ceph, tape |
 | order of names, one kind for each domain | read, change all or none | lock on one machine, or three or five machines with a majority | conditional writes of S3 |
 | execution of tasks | start, follow, stop, result | workers of fortsched | Slurm, rented machines |
-| computing device | list, place memory, submit, wait | processor, `fortgpu` in FortOS | CUDA and i915 in Linux, Metal in macOS |
+| computing device | list, place memory, submit, wait | processor, the GPU driver of FortOS | CUDA and i915 in Linux, Metal in macOS |
 | language | standard Fortran | ffc | gfortran, LFortran |
 
 ```text
@@ -127,7 +127,7 @@ if computing again is cheaper than copying. What came from outside is always cop
 | always current, or always writable when the network breaks | current. The side with the majority writes, the other one reads the last known state with its age. A domain can choose otherwise, as for a laptop: the side without a majority then writes a branch, a second name, until a rule or a person joins both. The first name keeps one order |
 | several machines write the same file, at full speed | right results always, full speed for one writer at a time. The claim to write moves on demand, so alternating writers are slow. Parallel programs that write parts and confirm them together are fast |
 | memory that looks shared between machines | given up. Values can be read everywhere, exchange stays visible in the program |
-| own drivers for GPUs, small kernel | own drivers, outside the kernel. [fortgpu](https://github.com/lazy-fortran/fortgpu) is a process that holds the device and gives out address spaces, queues and time. The kernel only passes on registers, interrupts and memory. Intel first, NVIDIA later. Where no driver of ours exists, a worker runs on Linux or macOS |
+| own drivers for GPUs, small kernel | own drivers, outside the kernel. One process holds the device and gives out address spaces, queues and time. The kernel only passes on registers, interrupts and memory. Intel first, NVIDIA later. Where no driver of ours exists, a worker runs on Linux or macOS |
 | storage provider sees nothing, search on the server | storage never has a key. Members and machines marked as trusted have one |
 | encrypted everywhere, read without a copy | encrypted by default. The contents of an open domain are only checked for damage. The mode is fixed when the domain is created, and a change means copying into a new one |
 | cannot be deleted, must be erased | every copy may refuse deletion, the key is destroyed |
@@ -224,7 +224,6 @@ Every repository has one role. What exists may be merged, rewritten or ended if 
 | search | `fortsearch`, planned | index of words and ranking as a library above fortstor, for the web, documents and code |
 | tools for agents | [fortmcp](https://github.com/lazy-fortran/fortmcp) | adapter for every command |
 | formats | [fortzip](https://github.com/lazy-fortran/fortzip), [fortio](https://github.com/lazy-fortran/fortio) | compression for the store, NetCDF and HDF5 above values, later Parquet |
-| GPU | fortgpu, fortshade | planned. Driver service for computing and graphics, and Vulkan above it. Code for GPUs comes from fortback |
 | models | [fortai](https://github.com/lazy-fortran/fortai) | worker and service for models. llama.cpp, vLLM and MLX run beside it as programs behind the same border |
 | applications | forty, fortshell, fortedit, fortgit, fortterm, fortoffice | use the core for documents, history and agents |
 | ended | fortyard | its build cache and merge queue come back as uses of dat and fortsched |

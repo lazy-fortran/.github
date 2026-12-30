@@ -81,7 +81,7 @@ What does not mix:
 - A program that only knows files cannot work on S3 directly. Its inputs are copied to a local disk first, and its outputs afterwards.
 - Slurm does not hide undeclared files from a job. A record made there is a statement, while a sealed worker of fortsched proves it.
 - A place without conditional writes can keep values, but not the order of names.
-- FortOS has no GPU driver yet, [fortgpu](https://github.com/lazy-fortran/fortgpu) is planned. It runs no program that needs a Linux kernel module.
+- FortOS has no GPU driver yet, one is planned. It runs no program that needs a Linux kernel module.
 
 ## Six levels of operation
 
