@@ -81,7 +81,7 @@ What does not mix:
 - A program that only knows files cannot work on S3 directly. Its inputs are copied to a local disk first, and its outputs afterwards.
 - Slurm does not hide undeclared files from a job. A record made there is a statement, while a sealed worker of fortsched proves it.
 - A place without conditional writes can keep values, but not the order of names.
-- FortOS runs no GPU driver and no program that needs a Linux kernel module.
+- FortOS has no GPU driver yet, [fortgpu](https://github.com/lazy-fortran/fortgpu) is planned. It runs no program that needs a Linux kernel module.
 
 ## Six levels of operation
 
@@ -89,7 +89,7 @@ From our own system on our own metal to a cloud that runs everything. A project 
 
 | Level | Who runs what | Gain | Price |
 |---|---|---|---|
-| 1. FortOS on own machines | everything is ours | every line can be read and changed | all repairs are ours, no GPU driver, not yet proved in daily use |
+| 1. FortOS on own machines | everything is ours | every line can be read and changed | all repairs are ours, no GPU driver yet, not yet proved in daily use |
 | 2. Linux on own machines | our programs on a public system | all hardware and programs work | updates, disks and power are our work |
 | 3. shared cluster or computing centre, with Slurm | an institute runs the machines, we are users | large machines without own staff | waiting times, no administrator rights, rules of others |
 | 4. rented machines | a provider runs hardware, we run the rest | any size within minutes, ends when it is not needed | hourly price, data leave slowly and for money |
@@ -185,7 +185,7 @@ The ladder starts with the most useful replacement. Each rung stands alone and c
 | encryption and connections | OpenSSL, libsodium, OpenSSH, WireGuard | errors stay invisible in tests. Our own needs an outside review before it alone protects anything important |
 | large database | PostgreSQL | decades of repaired special cases |
 | agreement between machines, until ours has passed the same failures | etcd | rare failures decide |
-| GPU driver and compiler | vendor | not open to us |
+| CUDA and its compiler | vendor | not open to us. [fortback](https://github.com/lazy-fortran/fortback/blob/main/docs/graphics.md) is to write machine code itself |
 | git format | git | everybody uses it |
 
 ## Computing
