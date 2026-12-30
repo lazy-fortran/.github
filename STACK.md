@@ -26,7 +26,7 @@ State: December 2026. *Planned* marks what does not exist yet. Prices, package c
 | recipe, record | what is needed to compute a value again, and the note that it was done |
 | sealed | a program that sees only its declared files and no network |
 | [ffc](https://github.com/lazy-fortran/ffc), [fo](https://github.com/lazy-fortran/fo) | our Fortran compiler, our build and test program |
-| [fx](https://github.com/lazy-fortran/fx), [dat](https://github.com/lazy-fortran/dat) | our tasks and workers, our data and records |
+| [fortsched](https://github.com/lazy-fortran/fortsched), [dat](https://github.com/lazy-fortran/dat) | our tasks and workers, our data and records |
 | [fortsym, fortgen, fortad](#computing) | our computer algebra, generator of kernels, and derivatives of programs |
 
 ## Connections
@@ -37,7 +37,7 @@ A part may be exchanged if both sides use the form in this table and the same te
 |---|---|---|
 | kernel and program | C call with pointer, shape and unit. Between Python libraries [DLPack](https://dmlc.github.io/dlpack/latest/), without a copy | same numbers within a stated error, derivative against finite differences |
 | program and program | files: NetCDF-4 or HDF5 for fields, Parquet for tables. In fusion with the names of the [IMAS data dictionary](https://github.com/iterorganization/IMAS-Data-Dictionary) | written by one side, read by the other |
-| task and scheduler | command, input files, output files, limits, exit code | same outputs from fx, Slurm and a plain shell |
+| task and scheduler | command, input files, output files, limits, exit code | same outputs from fortsched, Slurm and a plain shell |
 | data and place | file or S3 object, named by its hash | write, cut off, read back, compare the hash |
 | run and record | text file in git with the hashes of code, inputs, environment and outputs | repeat on another machine |
 | code and forge | git commit. The forge calls one command, `fo test` or `make test` | same result on a laptop |
@@ -66,7 +66,7 @@ The last column is a goal. Its libraries work within the limits in their README,
 | numerics | [fortnum](https://github.com/lazy-fortran/fortnum), [fortsparse](https://github.com/lazy-fortran/fortsparse), [fortfem](https://github.com/lazy-fortran/fortfem), or LAPACK, MUMPS, PETSc | NumPy, SciPy | either | fortnum, fortsparse, fortfem |
 | fields | [fortio](https://github.com/lazy-fortran/fortio) or the NetCDF library | xarray with NetCDF or Zarr | NetCDF-4 | fortio |
 | environment | fo and a lock file | uv lock file with hashes | Guix, Nix, Spack or an Apptainer image | fo recipes in dat, planned |
-| tasks | Slurm | Snakemake above Slurm | the same | [fx](https://github.com/lazy-fortran/fx) |
+| tasks | Slurm | Snakemake above Slurm | the same | [fortsched](https://github.com/lazy-fortran/fortsched) |
 | record of a run | files in git. [dat](https://github.com/lazy-fortran/dat) once `dat run` exists | DVC or Snakemake | the same | dat, planned |
 | tables | DuckDB on Parquet | DuckDB, Polars, Delta Lake | the same | dat, planned |
 | history of code | git with any forge | the same | the same | git, its packs in fortstor, planned |
@@ -79,7 +79,7 @@ What does not mix:
 
 - Warp needs NVIDIA for its GPU kernels. On a Mac, use Metal through fortgen, or MLX. GPUs of Apple compute in single precision only.
 - A program that only knows files cannot work on S3 directly. Its inputs are copied to a local disk first, and its outputs afterwards.
-- Slurm does not hide undeclared files from a job. A record made there is a statement, while a sealed worker of fx proves it.
+- Slurm does not hide undeclared files from a job. A record made there is a statement, while a sealed worker of fortsched proves it.
 - A place without conditional writes can keep values, but not the order of names.
 - FortOS runs no GPU driver and no program that needs a Linux kernel module.
 
@@ -102,7 +102,7 @@ The same layer at each end:
 
 | Layer | Own machines | Hosted | Azure | Keeps the way back open |
 |---|---|---|---|---|
-| processors | FortOS or Linux, with fx or Slurm | any rented Linux machine | virtual machines, Batch, CycleCloud with Slurm | tasks as command and files |
+| processors | FortOS or Linux, with fortsched or Slurm | any rented Linux machine | virtual machines, Batch, CycleCloud with Slurm | tasks as command and files |
 | GPUs | workstation, Mac, small server | rented by the hour | NC and ND machines | kernels from one source, CUDA and Metal |
 | objects | disk, [Ceph](https://github.com/ceph/ceph), [SeaweedFS](https://github.com/seaweedfs/seaweedfs), [RustFS](https://github.com/rustfs/rustfs) | S3 of many providers | Blob Storage. It speaks no S3 and needs its own adapter | encrypted before it leaves, a second copy with somebody else |
 | files | btrfs, ZFS, NFS, Lustre | file service of the provider | Azure Files, Managed Lustre | nothing is kept only there |
@@ -172,7 +172,7 @@ The ladder starts with the most useful replacement. Each rung stands alone and c
 | 4 | CMake, fpm, ccache | [fo](https://github.com/lazy-fortran/fo) | tests selected by what has changed, one cache | Fortran only. CMake projects keep CMake |
 | 5 | DVC (42 direct dependencies), Snakemake (31) | dat | a record that is checked, choice between storing and computing again | planned, no users yet |
 | 6 | LAPACK, SuperLU, MUMPS, UMFPACK | fortnum, fortsparse | no foreign library, one interface for all solvers | large parallel systems stay with MUMPS or PETSc |
-| 7 | Slurm | fx | same tasks on laptop, Mac and server | no priorities, no users, no jobs over several machines yet |
+| 7 | Slurm | fortsched | same tasks on laptop, Mac and server | no priorities, no users, no jobs over several machines yet |
 | 8 | vLLM (79 direct dependencies), llama.cpp | fortai | small enough to read | few models, slower with long texts |
 | 9 | gfortran | ffc | path from the first machine code, no foreign code | translates less of Fortran and optimises less. gfortran stays as comparison |
 | 10 | restic with S3 or Ceph | fortstor with dat | cost rule, one history for all | young. restic remains the second copy |
@@ -340,7 +340,7 @@ A result is reproducible when each link is named by its hash and a second run on
 | source | signed git commit | the same |
 | libraries and compiler | Guix or Nix. Simpler: Apptainer image or uv lock file, both by hash | fo recipes, from the first machine code upwards |
 | inputs | hashes in DVC, or a text file with `sha256sum` | dat |
-| run | Snakemake above Slurm, in the image, without network | fx with sealed jobs. `dat run`, planned |
+| run | Snakemake above Slurm, in the image, without network | fortsched with sealed jobs. `dat run`, planned |
 | record | Snakemake report, [provenance of SLSA](https://slsa.dev/spec/v1.2/build-provenance) for programs | dat, planned, with export to both |
 | second run | weekly job on another machine | `dat repeat`, planned |
 | publication | Zenodo with RO-Crate | the same, by dat |
@@ -388,7 +388,7 @@ For parts of our own, the missing outside review, the few maintainers and the sh
 | 2 | the same task on an own machine and on a rented one, compared by hash, time and price | yes |
 | 3 | one kernel from fortgen in Fortran, CUDA, JAX and Warp, with derivatives checked against each other | no |
 | 4 | dat takes over record and copies of step 1, the public way keeps running beside it | no |
-| 5 | fx places the task on own machines, Slurm on the cluster, from one description | no |
+| 5 | fortsched places the task on own machines, Slurm on the cluster, from one description | no |
 | 6 | the first layer on FortOS | no |
 
 Steps 1 to 3 need nothing from the later stages of the architecture and disturb none of them.

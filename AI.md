@@ -7,14 +7,14 @@ An agent is as good as the context it gets and as the speed of honest feedback. 
 |---|---|---|
 | **right context, few words** | search over words, names, relations and meaning. Passages follow the structure: procedure, section, table, message. Each comes with place, age and origin | the search library above `fortstor`, FortFront for the tree of a program |
 | **memory** | runs, decisions and failed attempts as records that can be searched. "Has this been computed, with which result?" is asked before computing | dat |
-| **fast feedback** | only affected procedures and tests run again, results come from the cache | fo, ffc, fx |
+| **fast feedback** | only affected procedures and tests run again, results come from the cache | fo, ffc, fortsched |
 | **messages to act on** | place, rule, cause, possible repair as one record, at most the first errors that matter | FortFront, fortcheck, fo |
 | **less to guess** | contracts state what a procedure promises, and a tool proves or tests it. A small language leaves fewer ways to be wrong | fortcheck, fortfuzz, standard |
 | **output that is always valid** | a local model may choose only words that the grammar allows at this place. The grammar comes from the standard and is there already | fortgram, fortai |
 | **the same operations as a person** | documents, plots and tables are changed by named operations with undo, not by looking at pictures of a window | forthost, FortUI, Forty |
-| **several attempts** | each in its own branch, compared by tests, one is kept | `fortstor`, fo, scheduler in fx |
+| **several attempts** | each in its own branch, compared by tests, one is kept | `fortstor`, fo, scheduler in fortsched |
 | **nothing paid twice** | an answer of a model is a value with the key model, settings and complete input. Repeating a run or a test costs nothing | `fortstor`, Forty |
-| **price before the work** | time, money and tokens in one cost model. It also chooses between a small local and a large external model | fx, dat |
+| **price before the work** | time, money and tokens in one cost model. It also chooses between a small local and a large external model | fortsched, dat |
 | **evidence** | a report names the hashes of runs and data behind each number, and they can be run again | dat, tx |
 | **private data stays** | models in Fortran on own machines, for search first | fortai |
 
