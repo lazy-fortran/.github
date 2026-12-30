@@ -20,7 +20,7 @@ protection. Everything here also serves people and runs on Linux.
 
 ## Retrieval
 
-Finding passages for a question (retrieval-augmented generation, RAG) has a design. Our difference to a separate vector database:
+Finding passages for a question (retrieval-augmented generation, RAG) has a [design](https://github.com/lazy-fortran/fortstor/blob/main/DESIGN.md#search). Our difference to a separate vector database:
 
 - **Never out of date without a word.** Index and data have the same named state. A changed piece is indexed again like a changed source file, only this piece.
 - **Relations are exact for code.** Who calls this procedure, what uses this type: the front end knows it, no similarity is needed.
