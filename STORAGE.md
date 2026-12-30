@@ -3,7 +3,7 @@
 One library, `fortstor`, is to keep all data of the stack: on a stick, in a folder on Linux, later on many machines. This page says which part does what, where the data lie, who has built something similar and what can go wrong.
 It details the [architecture](ARCHITECTURE.md), which stays binding. How the library is built and what is undecided stands in its [design](https://github.com/lazy-fortran/fortstor/blob/main/DESIGN.md).
 
-State, December 2026: an encrypted store on one bare disk works in [FortOS](https://github.com/lazy-fortran/fortos). Everything marked *planned* does not exist.
+State, December 2026: an encrypted store on one bare disk works in FortOS. Everything marked *planned* does not exist.
 
 ## Idea
 

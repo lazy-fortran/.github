@@ -132,7 +132,7 @@ The same with 1,500 units and 100 tests. fo has been measured for two rows so fa
 Done: steps 1, 2 and 4. In step 3 fo uses the cache, fpm waits for its maintainers and CMake is open. In step 5 only fortad has not changed yet. In step 6 fortcheck and
 fortfmt are part of fo, and the old analysis and fluff are gone. Of step 7, ffc translates C and Fortran to WebAssembly.
 
-At most one large step is open at a time. [GCC and Linux](https://github.com/lazy-fortran/fortos/blob/main/design/C.md) from machine code is worked on inside FortOS beside them.
+At most one large step is open at a time. GCC and Linux from machine code is worked on inside FortOS beside them.
 
 1. Sound base: all repositories green with one [shared CI workflow](https://github.com/lazy-fortran/fo/blob/main/.github/workflows/check.yml) that runs the last tested fo.
 2. `fo update --pins` raises the pins of all repositories in the order of their dependencies, `fo test --users` tests the users of a library before it lands. All repositories on one version of each library.

@@ -38,8 +38,8 @@ Tiles gain nothing while everything fits into the cache: the same eight layers o
 
 | Project | Today | New | Step |
 |---|---|---|---|
-| [fortos](https://github.com/lazy-fortran/fortos), processes | one record of 13,304 bytes for each process, 12,000 of them for the tables of its spaces. Each turn goes through all records several times | state of all processes in an array of its own, a set of waiting processes for each reason, tables of spaces apart | [D3](https://github.com/lazy-fortran/fortos/blob/main/ROADMAP.md#d3-memory-and-queues-kernel) |
-| fortos, queues | bytes are copied into the kernel and out again | ring in common memory, the kernel only wakes a sleeping partner | [D3](https://github.com/lazy-fortran/fortos/blob/main/ROADMAP.md#d3-memory-and-queues-kernel) |
+| fortos, processes | one record of 13,304 bytes for each process, 12,000 of them for the tables of its spaces. Each turn goes through all records several times | state of all processes in an array of its own, a set of waiting processes for each reason, tables of spaces apart | D3 |
+| fortos, queues | bytes are copied into the kernel and out again | ring in common memory, the kernel only wakes a sleeping partner | D3 |
 | [fortgfx](https://github.com/lazy-fortran/fortgfx), painter | each shape is tried for each part of the picture, colours as real numbers, one pixel at a time | elements sorted into rows of tiles, integers, whole rows, hidden parts left out | [G1 to G3](https://github.com/lazy-fortran/fortgfx/blob/main/PLAN.md) |
 | fortgfx, letters | 152 bytes for each letter, 4 bytes for each pixel of its shape | runs with 8 bytes for each letter, 1 byte for each pixel | [G4](https://github.com/lazy-fortran/fortgfx/blob/main/PLAN.md) |
 | [fortui](https://github.com/lazy-fortran/fortui), nodes | one record for all kinds with 51 fields, among them 7 allocated ones, copied when it is added | short record for all, special fields in one array for each kind, texts in one buffer | [L](https://github.com/lazy-fortran/fortui/blob/main/PLAN.md) |

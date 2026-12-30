@@ -1,7 +1,7 @@
 # What helps agents
 
 An agent is as good as the context it gets and as the speed of honest feedback. This page says what our projects contribute, beside
-[protection](https://github.com/lazy-fortran/fortos/blob/main/design/SYSTEM.md#ai-agents). Everything here also serves people and runs on Linux.
+protection. Everything here also serves people and runs on Linux.
 
 | Aim | Means | Project |
 |---|---|---|
@@ -20,7 +20,7 @@ An agent is as good as the context it gets and as the speed of honest feedback. 
 
 ## Retrieval
 
-Finding passages for a question (retrieval-augmented generation, RAG) has a [design](https://github.com/lazy-fortran/fortos/blob/main/design/STORE.md#search). Our difference to a separate vector database:
+Finding passages for a question (retrieval-augmented generation, RAG) has a design. Our difference to a separate vector database:
 
 - **Never out of date without a word.** Index and data have the same named state. A changed piece is indexed again like a changed source file, only this piece.
 - **Relations are exact for code.** Who calls this procedure, what uses this type: the front end knows it, no similarity is needed.

@@ -214,7 +214,7 @@ Every repository has one role. What exists may be merged, rewritten or ended if 
 | Role | Repository | Change |
 |---|---|---|
 | language | ffc, fortfront, fortrt, fortgram, standard, fortcheck, fortfmt | as planned in [TOOLCHAIN.md](TOOLCHAIN.md) |
-| system | [fortos](https://github.com/lazy-fortran/fortos), [fortstd](https://github.com/lazy-fortran/fortstd) | fortstd owns the system interface |
+| system | fortos, [fortstd](https://github.com/lazy-fortran/fortstd) | fortstd owns the system interface |
 | data | [fortstor](https://github.com/lazy-fortran/fortstor) | stays a library of its own. Contents, names, folders, history, classes, places and the log with Raft live here. Tables and search become libraries above it |
 | research data | [dat](https://github.com/lazy-fortran/dat) | origin, repetition and publication of results, and the service |
 | tasks | [fortsched](https://github.com/lazy-fortran/fortsched) | formerly fx. Gives up its store. Its general helpers move to fortstd. Tasks, claims, choice of place, workers. Runs above Slurm, and answers its commands |
@@ -250,7 +250,7 @@ What can wait is decided later, by a measurement. Each has a border above, so th
 | network cards with direct access to remote memory | the network measurably limits a real program |
 | FUSE or another way for files on Linux | the comparison with btrfs and NFS |
 | own model server | a measurement against vLLM and MLX |
-| FortOS on nodes of a cluster | it beats Linux in [decision N](https://github.com/lazy-fortran/fortos/blob/main/design/CLOUD.md#steps) |
+| FortOS on nodes of a cluster | it beats Linux in decision N |
 
 ## Order
 

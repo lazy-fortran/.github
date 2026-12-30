@@ -71,7 +71,7 @@ The last column is a goal. Its libraries work within the limits in their README,
 | tables | DuckDB on Parquet | DuckDB, Polars, Delta Lake | the same | dat, planned |
 | history of code | git with any forge | the same | the same | git, its packs in fortstor, planned |
 | models | llama.cpp | vLLM, SGLang, MLX | any | [fortai](https://github.com/lazy-fortran/fortai) |
-| system | Linux | Linux | Linux | [FortOS](https://github.com/lazy-fortran/fortos), GPU in a Linux guest, planned |
+| system | Linux | Linux | Linux | FortOS, GPU in a Linux guest, planned |
 
 **Recommended start: Both.** New kernels exist once and are generated for processor and GPU, existing codes stay as they are, and Python steers and evaluates. This rests on maintenance, not on speed: the same kernel from fortgen, JAX and Warp has not been compared on one GPU yet ([step 3](#steps)).
 
