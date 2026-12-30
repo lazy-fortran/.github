@@ -35,7 +35,7 @@ robust, auditable and cheap to review.
 
 ## Process
 
-- One pull request per change, squashed and landed through a merge queue
+- One pull request per change, squashed. `fo test` passes before it lands
   after CI passes.
 - A pull request shows its evidence: a passing test, a run log or a figure.
 - Each repository plans its work in `PLAN.md`. Issues are for bug reports and
