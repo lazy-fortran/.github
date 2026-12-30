@@ -17,8 +17,8 @@ borders between the projects of the toolchain and their common order of work, in
 | [fortrt](https://github.com/lazy-fortran/fortrt) | runtime library, also for other compilers, and C library for the C mode | |
 | [fortstd](https://github.com/lazy-fortran/fortstd) | standard library for programs | fortrt |
 | [fortplate](https://github.com/lazy-fortran/fortplate) | expands Fortran 2028 templates until compilers have them | |
-| [fo](https://github.com/lazy-fortran/fo) | the command: build, test, check, format, profile, documentation, dependencies, editors, agents | fortsched, FortFront, fortcheck, fortfmt, fortfuzz. Starts compilers as programs |
-| [fortsched](https://github.com/lazy-fortran/fortsched) | build graph, tasks, claims, choice of place and workers. Its cache moves to fortstor, and the program that uses fortsched supplies it | fortstd, fortweb |
+| [fo](https://github.com/lazy-fortran/fo) | the command: build, test, dependencies. Calls the checks, the formatter and the documentation | fortstd. Starts compilers, CMake, fortcheck, fortfmt and fdoc as programs |
+| [fortsched](https://github.com/lazy-fortran/fortsched) | tasks, claims, choice of place and workers. Its cache moves to fortstor, and the program that uses fortsched supplies it | fortstd, fortweb |
 | [dat](https://github.com/lazy-fortran/dat) | origin, repetition and publication of results, and the service for several machines | fortstor, fortsched, fortstd |
 | [fortcov](https://github.com/lazy-fortran/fortcov) | reports of code coverage | |
 | [fortcache](https://github.com/lazy-fortran/fortcache) | cache of compiler results: key and stored files of one call of a compiler | fortsched |
@@ -80,72 +80,48 @@ These are hard to change later, so each has one owner and one description.
 **fo and compilers.** fo starts ffc like gfortran and Flang. It gives source, options and folders for modules and cache. It receives object file, module interface, list of
 files read and messages. fo decides which files are translated, ffc which procedures in a file.
 
-**One cache for all builds.** fo, fpm and CMake use fortcache, so a file that one of them compiled is there for the others and in every folder.
+**One cache for all builds.** fo keeps the result of every compile, link and test under a hash of the program, its options and the contents of all files it reads.
 
-- The key has the source and all files it reads by content, the compiler, its options and the module files used. Folders do not enter it.
-- `__FILE__` and debug information contain folders. They are mapped to names relative to the project. Where the compiler cannot do this, the folder is part of the key.
-- A result gets its name by a rename after it was written completely, and every reader checks the hash.
+- Folders do not enter the key, so a second checkout reuses the results of the first.
+- A result gets its name by a rename after it was written completely.
+- The cache has a fixed size, 5 GiB by default. The oldest results go first.
 
 **fo and fpm.** Every project also builds with fpm alone. What fo does better goes to fpm in small pieces: first the open corrections, then selection of affected tests and reuse of
 their results.
 
-**fo and checks.** fortcheck and fortfmt are linked into fo, so there is one program to install.
+**fo and checks.** fortcheck, fortfmt and fdoc are programs of their own, so each can be raised and used without fo.
 
 | Command | Checks |
 |---|---|
-| `fo build` | those of the compiler. In strict projects fortcheck has to pass |
-| `fo test` | certain errors in changed files, then affected tests |
-| `fo check` | build, all of fortcheck, affected tests, only new findings |
-| `fo lint` | fortcheck alone, with all details |
-| commit | format, certain errors in changed files |
+| `fo build` | those of the compiler |
+| `fo test` | tests that have not passed with the same contents |
+| `fo check` | build, tests, fortcheck, format |
+| `fo lint` | fortcheck alone |
+| push, after `fo hook` | tests |
 
 A check runs without being asked only if false alarms are practically excluded.
 
 ## Speed of the test loop
 
-Seconds from an edit to the test result, median of three, in a project of 200 units and 20 tests that [a script](https://github.com/lazy-fortran/fo/blob/main/bench/loop.py) writes in each language. Ryzen with 32 threads, December 2026.
-
-| | fo | Go | Rust | fpm |
-|---|---|---|---|---|
-| first build and all tests | 0.69 | 3.91 | 1.47 | 0.67 |
-| nothing changed | 0.03 | 0.13 | 0.02 | 0.02 |
-| body of a tested unit | 0.26 | 0.23 | 0.30 | 0.21 |
-| body of the unit all others use | 0.28 | 0.33 | 0.30 | 0.21 |
-| new procedure in that unit | 0.28 | 0.35 | 0.34 | 0.28 |
-| back to the first state | 0.18 | 0.12 | 0.31 | 0.26 |
-
-fo and fpm use gfortran with their own default options. fpm runs all tests after every edit and builds only the units that a test uses. An edit should give its result within 0.1 s.
-
-The same with 1,500 units and 100 tests. fo has been measured for two rows so far:
-
-| | fo | Go | Rust | fpm |
-|---|---|---|---|---|
-| first build and all tests | | 8.98 | 9.98 | 1.83 |
-| nothing changed | 0.12 | 0.56 | 0.02 | 0.13 |
-| body of a tested unit | 0.66 | 0.69 | 1.69 | 0.77 |
-| body of the unit all others use | | 1.51 | 1.66 | 0.74 |
-| new procedure in that unit | | 1.52 | 1.88 | 0.77 |
-| back to the first state | | 0.60 | 1.86 | 0.79 |
+[Measured against fpm](https://github.com/lazy-fortran/fo#speed). An edit should give its result within 0.1 s.
 
 ## Order
 
-Done: steps 1, 2 and 4. In step 3 fo uses the cache, fpm waits for its maintainers and CMake is open. In step 5 only fortad has not changed yet. In step 6 fortcheck and
-fortfmt are part of fo, and the old analysis and fluff are gone. Of step 7, ffc translates C and Fortran to WebAssembly.
+Done: steps 1 to 4 and 6. In step 5 only fortad has not changed yet. Of step 7, ffc translates C and Fortran to WebAssembly.
 
 At most one large step is open at a time. GCC and Linux from machine code is worked on inside FortOS beside them.
 
 1. Sound base: all repositories green with one [shared CI workflow](https://github.com/lazy-fortran/fo/blob/main/.github/workflows/check.yml) that runs the last tested fo.
-2. `fo update --pins` raises the pins of all repositories in the order of their dependencies, `fo test --users` tests the users of a library before it lands. All repositories on one version of each library.
-3. fortcache for fo, fpm and CMake.
+2. fo raises the pins of our own libraries when a project is built, `fo update` those of all dependencies. A raise stays only if the tests pass.
+3. One cache in fo for projects of fpm and CMake.
 4. Terminal, network and processes in the [system interface](https://github.com/lazy-fortran/fortstd/blob/main/SYSTEM.md) of fortstd, with fortui and fortweb as first users.
-5. FortFront beyond Core with comments, contracts and the interfaces above. fo and fortad change to it.
-6. fortcheck with the findings of the old analysis, and fortfmt. fo made smaller: one build graph, continuous testing on the ordinary cache.
+5. FortFront beyond Core with comments, contracts and the interfaces above. fortad changes to it.
+6. fortcheck with the findings of the old analysis, and fortfmt. fo made smaller.
 7. ffc: system calling convention, object files, debug information, Fortran beyond Core, OpenMP with a library of its own in fortrt for programs without LLVM. C parser generated from the standard.
 
 Beside these steps, in small parts: fortfuzz with random input for the readers of fortstd, and fortstor, whose [disk format](https://github.com/lazy-fortran/fortstor/blob/main/FORMAT.md) is written. The library follows.
 
-Documentation: fo writes it. [fdoc](https://github.com/lazy-fortran/fdoc) reads projects of FORD and shares no code with fo yet. One of the two keeps the
-work after step 6, when both can use the new FortFront.
+Documentation: [fdoc](https://github.com/lazy-fortran/fdoc) writes it and reads projects of FORD. `fo doc` calls it.
 
 ## Gaps compared with other languages
 

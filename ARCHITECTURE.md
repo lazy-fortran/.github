@@ -218,7 +218,7 @@ Every repository has one role. What exists may be merged, rewritten or ended if 
 | data | [fortstor](https://github.com/lazy-fortran/fortstor) | stays a library of its own. Contents, names, folders, history, classes, places and the log with Raft live here. Tables and search become libraries above it |
 | research data | [dat](https://github.com/lazy-fortran/dat) | origin, repetition and publication of results, and the service |
 | tasks | [fortsched](https://github.com/lazy-fortran/fortsched) | formerly fx. Gives up its store. Its general helpers move to fortstd. Tasks, claims, choice of place, workers. Runs above Slurm, and answers its commands |
-| code | [fo](https://github.com/lazy-fortran/fo) | uses both libraries. `gremlin` becomes background tasks of fortsched |
+| code | [fo](https://github.com/lazy-fortran/fo) | builds and tests on one machine with a small cache of its own. Uses neither library |
 | cache of compilers | [fortcache](https://github.com/lazy-fortran/fortcache), [fpm-cache](https://github.com/lazy-fortran/fpm-cache) | only the key of a compiler call stays, stored in fortstor. One repository is enough |
 | network | [fortweb](https://github.com/lazy-fortran/fortweb) | HTTP for every service. TLS in `fortcrypt`, planned |
 | search | `fortsearch`, planned | index of words and ranking as a library above fortstor, for the web, documents and code |
@@ -226,7 +226,7 @@ Every repository has one role. What exists may be merged, rewritten or ended if 
 | formats | [fortzip](https://github.com/lazy-fortran/fortzip), [fortio](https://github.com/lazy-fortran/fortio) | compression for the store, NetCDF and HDF5 above values, later Parquet |
 | models | [fortai](https://github.com/lazy-fortran/fortai) | worker and service for models. llama.cpp, vLLM and MLX run beside it as programs behind the same border |
 | applications | forty, fortshell, fortedit, fortgit, fortterm, fortoffice | use the core for documents, history and agents |
-| ended | fortyard | its build cache and merge queue come back as uses of dat and fortsched |
+| ended | fortyard | its build cache is part of fo |
 
 A repository for the exchange of messages between machines is not needed: HTTP for commands, plain streams of values beside it. MPI stays inside a task.
 
